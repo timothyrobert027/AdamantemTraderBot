@@ -38,8 +38,11 @@ async function initFilm() {
   try { man = await (await fetch('assets/film/film.json')).json(); } catch { return; }
   const small = matchMedia('(max-width: 820px)').matches || (navigator.connection && navigator.connection.saveData);
   const set = small ? man.sets.m : man.sets.d;
-  const N = man.perClip, C = man.clips;
-  const frames = new Array(N * C);
+  const C = man.clips, N = man.perClip;
+  // ogni capitolo = la sua scena + il passaggio continuo verso la successiva
+  const seg = man.segments || Array.from({ length: C }, (_, c) => ({ start: c * N, clip: N, bridge: 0 }));
+  const TOTAL = man.total || N * C;
+  const frames = new Array(TOTAL);
   let loaded = 0;
   const src = (i) => `${set.dir}/f${String(i + 1).padStart(4, '0')}.webp`;
   const load = (i) => new Promise((res) => {
@@ -50,8 +53,8 @@ async function initFilm() {
   });
   // ordine: primo fotogramma di ogni capitolo, poi capitolo per capitolo
   const order = [];
-  for (let c = 0; c < C; c++) order.push(c * N);
-  for (let c = 0; c < C; c++) for (let s = 8; s >= 1; s /= 2) for (let k = 0; k < N; k += s) if (!order.includes(c * N + k)) order.push(c * N + k);
+  for (let c = 0; c < C; c++) order.push(seg[c].start);
+  for (let c = 0; c < C; c++) { const L = seg[c].clip + seg[c].bridge; for (let s = 8; s >= 1; s /= 2) for (let k = 0; k < L; k += s) if (!order.includes(seg[c].start + k)) order.push(seg[c].start + k); }
   for (let i = 0; i < frames.length; i++) if (!order.includes(i)) order.push(i);
   (async () => {
     await load(0); draw(0, -1, 0); film.classList.add('is-ready');
@@ -62,7 +65,7 @@ async function initFilm() {
 
   function nearest(i) {
     if (frames[i]) return frames[i];
-    for (let d = 1; d < N; d++) { if (frames[i - d]) return frames[i - d]; if (frames[i + d]) return frames[i + d]; }
+    for (let d = 1; d < 96; d++) { if (frames[i - d]) return frames[i - d]; if (frames[i + d]) return frames[i + d]; }
     return null;
   }
   function cover(im, alpha = 1) {
@@ -114,15 +117,19 @@ async function initFilm() {
   function render(force) {
     const p = cur;
     const pos = p * C; const c = Math.min(C - 1, Math.floor(pos)); const t = pos - c;
-    const fi = c * N + Math.round(timeOf(t) * (N - 1));
+    const S = seg[c], B = S.bridge > 0 ? 0.66 : 1;
+    const fi = t < B ? S.start + Math.round(timeOf(t / B) * (S.clip - 1))
+      : S.start + S.clip + Math.min(S.bridge - 1, Math.round(((t - B) / (1 - B)) * (S.bridge - 1)));
     let prevI = -1, mix = 1;
-    if (c > 0 && t < 0.08) { prevI = c * N - 1; mix = t / 0.08; }
+    // dissolvenza solo se manca il passaggio continuo
+    if (c > 0 && !seg[c - 1].bridge && t < 0.08) { prevI = S.start - 1; mix = t / 0.08; }
     const key = `${fi}|${prevI}|${mix.toFixed(2)}`;
     if (force || key !== lastKey) { draw(fi, prevI, mix); lastKey = key; }
     // testo visibile dalla fine della planata a poco prima del capitolo successivo
-    const show = c === 0 ? t < 0.9 : t > 0.14 && t < 0.92;
-    setChapter(show ? c : (t >= 0.92 && c < C - 1 ? c : c));
-    $$('.chapter').forEach((el, k) => { el.style.opacity = k === c ? (show ? 1 : Math.max(0, 1 - Math.abs(t - 0.5) * 2.2)) : 0; });
+    const B2 = seg[c].bridge > 0 ? 0.6 : 0.92;
+    const show = c === 0 ? t < B2 : t > 0.1 && t < B2;
+    setChapter(c);
+    $$('.chapter').forEach((el, k) => { el.style.opacity = k !== c ? 0 : show ? 1 : t >= B2 ? Math.max(0, 1 - (t - B2) / 0.06) : Math.min(1, t / 0.1); });
     film.classList.toggle('is-scrolled', p > 0.01);
   }
 
