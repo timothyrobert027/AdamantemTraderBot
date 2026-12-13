@@ -1,3 +1,1 @@
-{ "clips": 6, "perClip": 96, "fps": 12, "total": 826,
-  "segments": [{"start":0,"clip":96,"bridge":50},{"start":146,"clip":96,"bridge":50},{"start":292,"clip":96,"bridge":50},{"start":438,"clip":96,"bridge":50},{"start":584,"clip":96,"bridge":50},{"start":730,"clip":96,"bridge":0}],
-  "sets": { "d": { "dir": "assets/film/d", "w": 1280, "h": 720 }, "m": { "dir": "assets/film/m", "w": 854, "h": 480 } } }
+{"clips": 6, "perClip": 96, "fps": 12, "total": 826, "segments": [{"start": 0, "clip": 96, "bridge": 50}, {"start": 146, "clip": 96, "bridge": 50}, {"start": 292, "clip": 96, "bridge": 50}, {"start": 438, "clip": 96, "bridge": 50}, {"start": 584, "clip": 96, "bridge": 50}, {"start": 730, "clip": 96, "bridge": 0}], "sets": {"d": {"dir": "assets/film/d", "w": 1280, "h": 720}, "m": {"dir": "assets/film/m", "w": 854, "h": 480}, "p": {"dir": "assets/film/p", "w": 540, "h": 960}}}

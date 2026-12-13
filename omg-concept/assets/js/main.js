@@ -34,61 +34,102 @@ async function initFilm() {
   const chapters = $$('.chapter');
   const dots = $$('.film__progress button');
   const bar = $('.film__loading i');
-  let man;
+  let man, lastKey = '';
   try { man = await (await fetch('assets/film/film.json')).json(); } catch { return; }
   const small = matchMedia('(max-width: 820px)').matches || (navigator.connection && navigator.connection.saveData);
-  const set = small ? man.sets.m : man.sets.d;
+  const portrait = innerHeight > innerWidth;
+  // telefono in verticale: fotogrammi 9:16 ritagliati dal 1080p (nitidi, niente ingrandimento)
+  const set = small ? (portrait && man.sets.p ? man.sets.p : man.sets.m) : man.sets.d;
   const C = man.clips, N = man.perClip;
   // ogni capitolo = la sua scena + il passaggio continuo verso la successiva
   const seg = man.segments || Array.from({ length: C }, (_, c) => ({ start: c * N, clip: N, bridge: 0 }));
   const TOTAL = man.total || N * C;
-  const frames = new Array(TOTAL);
-  let loaded = 0;
+  // I fotogrammi restano compressi in memoria (Blob); se ne decodificano solo quelli vicini
+  // al punto del film, in anticipo nella direzione di scorrimento. Così il telefono non
+  // esaurisce la memoria e non ridecodifica di continuo: niente scatti.
+  const blobs = new Array(TOTAL);
+  const cache = new Map(); const pending = new Set();
+  const MAXC = small ? 36 : 72;
+  let loaded = 0, want = 0, dir = 1;
   const src = (i) => `${set.dir}/f${String(i + 1).padStart(4, '0')}.webp`;
-  const load = (i) => new Promise((res) => {
-    if (frames[i]) return res();
-    const im = new Image(); im.decoding = 'async';
-    im.onload = () => { frames[i] = im; loaded++; bar.style.width = `${(loaded / frames.length) * 100}%`; res(); };
-    im.onerror = res; im.src = src(i);
-  });
-  // ordine: primo fotogramma di ogni capitolo, poi capitolo per capitolo
+  const canBitmap = 'createImageBitmap' in window;
+  const load = async (i) => {
+    if (blobs[i]) return;
+    try { const r = await fetch(src(i)); if (r.ok) blobs[i] = await r.blob(); } catch {}
+    loaded++; bar.style.width = `${(loaded / TOTAL) * 100}%`;
+    if (Math.abs(i - want) < 4) decode(i);
+  };
+  function decode(i) {
+    if (i < 0 || i >= TOTAL || cache.has(i) || pending.has(i) || !blobs[i]) return;
+    pending.add(i);
+    const done = (bm) => {
+      pending.delete(i); if (!bm) return;
+      cache.set(i, bm);
+      if (cache.size > MAXC) { // scarta i più lontani dal punto attuale
+        const far = [...cache.keys()].sort((x, y) => Math.abs(y - want) - Math.abs(x - want)).slice(0, cache.size - MAXC);
+        far.forEach((k) => { const b = cache.get(k); cache.delete(k); b.close && b.close(); });
+      }
+      if (Math.abs(i - want) < 3) lastKey = '';
+    };
+    if (canBitmap) createImageBitmap(blobs[i]).then(done, () => done(null));
+    else { const im = new Image(); const u = URL.createObjectURL(blobs[i]); im.onload = () => { URL.revokeObjectURL(u); done(im); }; im.onerror = () => done(null); im.src = u; }
+  }
+  function prefetch(i) {
+    decode(i);
+    for (let k = 1; k <= (small ? 8 : 12); k++) decode(i + dir * k);
+    for (let k = 1; k <= 3; k++) decode(i - dir * k);
+  }
+  // ordine di download: primo fotogramma di ogni capitolo, poi a risoluzione crescente
   const order = [];
-  for (let c = 0; c < C; c++) order.push(seg[c].start);
-  for (let c = 0; c < C; c++) { const L = seg[c].clip + seg[c].bridge; for (let s = 8; s >= 1; s /= 2) for (let k = 0; k < L; k += s) if (!order.includes(seg[c].start + k)) order.push(seg[c].start + k); }
-  for (let i = 0; i < frames.length; i++) if (!order.includes(i)) order.push(i);
+  const seen = new Uint8Array(TOTAL);
+  const push = (i) => { if (i >= 0 && i < TOTAL && !seen[i]) { seen[i] = 1; order.push(i); } };
+  for (let c = 0; c < C; c++) push(seg[c].start);
+  for (let c = 0; c < C; c++) { const L = seg[c].clip + seg[c].bridge; for (let s = 8; s >= 1; s /= 2) for (let k = 0; k < L; k += s) push(seg[c].start + k); }
+  for (let i = 0; i < TOTAL; i++) push(i);
   (async () => {
-    await load(0); draw(0, -1, 0); film.classList.add('is-ready');
-    const q = order.slice(1); const workers = 6;
-    await Promise.all(Array.from({ length: workers }, async () => { while (q.length) await load(q.shift()); }));
+    await load(0); decode(0);
+    film.classList.add('is-ready');
+    const q = order.slice(1); const workers = small ? 4 : 6;
+    // durante lo scorrimento scarica prima i fotogrammi vicini a quello richiesto
+    const next = () => {
+      for (let k = 0; k < 24; k++) { const j = want + dir * k; if (j >= 0 && j < TOTAL && !blobs[j]) { const at = q.indexOf(j); if (at >= 0) return q.splice(at, 1)[0]; } }
+      return q.shift();
+    };
+    await Promise.all(Array.from({ length: workers }, async () => { while (q.length) await load(next()); }));
     film.classList.add('is-loaded');
   })();
 
   function nearest(i) {
-    if (frames[i]) return frames[i];
-    for (let d = 1; d < 96; d++) { if (frames[i - d]) return frames[i - d]; if (frames[i + d]) return frames[i + d]; }
-    return null;
+    if (cache.has(i)) return [i, cache.get(i)];
+    for (let d = 1; d < 120; d++) { if (cache.has(i - d)) return [i - d, cache.get(i - d)]; if (cache.has(i + d)) return [i + d, cache.get(i + d)]; }
+    return [-1, null];
   }
   function cover(im, alpha = 1) {
     const w = canvas.width, h = canvas.height;
-    const s = Math.max(w / im.naturalWidth, h / im.naturalHeight);
-    const dw = im.naturalWidth * s, dh = im.naturalHeight * s;
+    const iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height;
+    const s = Math.max(w / iw, h / ih);
+    const dw = iw * s, dh = ih * s;
     ctx.globalAlpha = alpha;
     ctx.drawImage(im, (w - dw) / 2, (h - dh) / 2, dw, dh);
     ctx.globalAlpha = 1;
   }
+  let drawn = -2;
   function draw(i, prevI, mix) {
-    const a = nearest(i); if (!a) return;
-    if (prevI >= 0 && mix < 1) { const b = nearest(prevI); if (b) cover(b); cover(a, mix); }
+    if (i !== want) { dir = i > want ? 1 : -1; want = i; }
+    prefetch(i);
+    const [ai, a] = nearest(i); if (!a) return;
+    if (prevI >= 0 && mix < 1) { prefetch(prevI); const [, b] = nearest(prevI); if (b) cover(b); cover(a, mix); }
     else cover(a);
+    drawn = ai;
   }
   function size() {
-    const dpr = Math.min(devicePixelRatio || 1, small ? 1.5 : 1.25);
+    const dpr = Math.min(devicePixelRatio || 1, small ? 1.6 : 1.25);
     canvas.width = Math.round(canvas.clientWidth * dpr);
     canvas.height = Math.round(canvas.clientHeight * dpr);
     render(true);
   }
 
-  let target = 0, cur = 0, active = -1, lastKey = '';
+  let target = 0, cur = 0, active = -1;
   const total = () => film.offsetHeight - innerHeight;
   function progress() { return Math.min(1, Math.max(0, -film.getBoundingClientRect().top / total())); }
   // scorrimento locale → tempo della clip (planata veloce, poi deriva lenta)
@@ -124,7 +165,7 @@ async function initFilm() {
     // dissolvenza solo se manca il passaggio continuo
     if (c > 0 && !seg[c - 1].bridge && t < 0.08) { prevI = S.start - 1; mix = t / 0.08; }
     const key = `${fi}|${prevI}|${mix.toFixed(2)}`;
-    if (force || key !== lastKey) { draw(fi, prevI, mix); lastKey = key; }
+    if (force || key !== lastKey || drawn !== fi && cache.has(fi)) { draw(fi, prevI, mix); lastKey = key; }
     // testo visibile dalla fine della planata a poco prima del capitolo successivo
     const B2 = seg[c].bridge > 0 ? 0.6 : 0.92;
     const show = c === 0 ? t < B2 : t > 0.1 && t < B2;
@@ -134,6 +175,7 @@ async function initFilm() {
   }
 
   function tick() {
+    if (film.getBoundingClientRect().bottom < 0) { requestAnimationFrame(tick); return; }
     target = progress();
     cur += (target - cur) * (reduce ? 1 : 0.14);
     if (Math.abs(target - cur) < 0.00005) cur = target;
