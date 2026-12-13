@@ -298,8 +298,6 @@ function renderSwatches() {
 function renderFinish() {
   $('#cfg-finish').innerHTML = FINISHES.map((f) => `<button type="button" data-finish="${f.id}" aria-pressed="${st().finish === f.id}" title="${f.note}">${f.name}</button>`).join('');
   $('#cfg-thick').innerHTML = THICKNESS.map((t) => `<button type="button" data-thick="${t}" aria-pressed="${st().thick === t}">${t} cm</button>`).join('');
-  if (cfg) $('#cfg-front').innerHTML = Object.entries(cfg.FRONTS).map(([k, f]) => `<button type="button" data-front="${k}" aria-pressed="${cfg.state.front === k}" aria-label="Ante ${f.name}" title="${f.name}" style="background:#${f.color.toString(16).padStart(6, '0')}"></button>`).join('');
-  $('#cfg-front-wrap').hidden = !cfg || st().room !== 'cucina';
 }
 function label() {
   const s = byId(ui.stoneFor()); const F = FINISHES.find((f) => f.id === st().finish);
@@ -311,7 +309,10 @@ function bindPanel() {
   $('#cfg-room').addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b || !cfg) return;
     $$('#cfg-room button').forEach((x) => x.setAttribute('aria-pressed', x === b));
-    cfg.state.zone = 'all'; cfg.setRoom(b.dataset.room);
+    cfg.state.zone = 'all'; if (compareOn) toggleCompare();
+    $$('.config__views .chip').forEach((x) => x.classList.toggle('is-on', x.dataset.view === 'room'));
+    $('#config-view').classList.add('is-loading');
+    cfg.setRoom(b.dataset.room).finally(() => $('#config-view').classList.remove('is-loading'));
     renderZones(); renderSwatches(); renderFinish(); label(); syncQuote();
     $('#q-ambiente').value = b.dataset.room === 'cucina' ? 'Cucina' : 'Bagno';
   });
@@ -328,7 +329,14 @@ function bindPanel() {
   });
   $('#cfg-finish').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; st().finish = b.dataset.finish; cfg && cfg.setFinish(b.dataset.finish); renderFinish(); label(); syncQuote(); });
   $('#cfg-thick').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; cfg ? cfg.setThickness(+b.dataset.thick) : (fallbackState.thick = +b.dataset.thick); renderFinish(); label(); syncQuote(); });
-  $('#cfg-front').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || !cfg) return; cfg.setFront(b.dataset.front); renderFinish(); });
+  // tocca una superficie nella foto per sceglierla
+  const cv = $('#config-canvas');
+  cv.addEventListener('click', (e) => {
+    if (!cfg) return; const z = cfg.zoneAt(e.clientX, e.clientY); if (!z) return;
+    st().zone = z; cfg.flash(z); renderZones();
+    ui.fam = byId(ui.stoneFor()).fam; renderFams(); renderSwatches(); label();
+  });
+  cv.addEventListener('pointermove', (e) => { if (cfg && fine) cv.style.cursor = cfg.zoneAt(e.clientX, e.clientY) ? 'pointer' : ''; });
   $$('.config__views .chip').forEach((b) => b.addEventListener('click', () => { $$('.config__views .chip').forEach((x) => x.classList.toggle('is-on', x === b)); cfg && cfg.view(b.dataset.view); }));
   $('#cfg-compare').addEventListener('click', toggleCompare);
   $('#compare input').addEventListener('input', (e) => cfg && cfg.compare.set(e.target.value / 1000));
@@ -360,15 +368,17 @@ function startCompare(idB) {
 async function initConfig() {
   const canvas = $('#config-canvas');
   try {
-    const mod = await import('./configurator.js');
+    const mod = await import('./photo-config.js');
     cfg = mod.createConfigurator(canvas);
+    if (cfg) await cfg.ready;
   } catch (e) { console.warn(e); cfg = null; }
+  $('#config-view').classList.remove('is-loading');
   if (!cfg) { $('.config__fallback').hidden = false; canvas.hidden = true; }
   ui.fam = byId(ui.stoneFor()).fam;
   renderZones(); renderFams(); renderSwatches(); renderFinish(); label(); syncQuote();
 }
 bindPanel();
-// il 3D parte quando il configuratore si avvicina allo schermo
+// la stanza fotografica si carica quando il configuratore si avvicina allo schermo
 new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); initConfig(); } }, { rootMargin: '600px' }).observe($('#configuratore'));
 
 /* ---------------- Preventivo guidato ---------------- */

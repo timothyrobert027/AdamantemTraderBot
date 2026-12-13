@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Marmo Palissandro® e graniti dell'Ossola · O.M.G. Ossola Marmi e Graniti</title>
-<meta name="description" content="Marmo Palissandro® da un'unica cava al mondo e graniti della Val d'Ossola. Scegli la pietra nel configuratore 3D e richiedi un preventivo su misura.">
+<meta name="description" content="Marmo Palissandro® da un'unica cava al mondo e graniti della Val d'Ossola. Scegli la pietra nel configuratore e richiedi un preventivo su misura.">
 <meta name="page-type" content="product">
 <meta name="site-kind" content="other">
 <meta name="theme-color" content="#16171a">
@@ -16,7 +16,6 @@
 <link rel="preload" href="assets/fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
-<script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js","three/addons/":"./assets/vendor/three/addons/"}}</script>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -126,20 +125,21 @@
     </div>
   </section>
 
-  <!-- 3 · CONFIGURATORE 3D -->
+  <!-- 3 · CONFIGURATORE FOTOGRAFICO -->
   <section class="config" id="configuratore" aria-labelledby="config-h">
     <div class="wrap config__head">
       <h2 id="config-h">Configuratore: scegli la pietra, guarda la stanza cambiare</h2>
-      <p class="lead">Trascina per girare la stanza. Ogni pietra è la foto reale di una lastra O.M.G., in scala.</p>
+      <p class="lead">Tocca una superficie nella foto, poi scegli la pietra. Ogni pietra è la foto reale di una lastra O.M.G., posata in prospettiva e in scala.</p>
     </div>
     <div class="config__body">
-      <div class="config__view" id="config-view">
-        <canvas id="config-canvas" aria-label="Anteprima 3D della stanza con la pietra scelta" role="img"></canvas>
-        <div class="config__fallback" hidden><img src="assets/photos/top-cucina.webp" alt="Top cucina in pietra naturale O.M.G."></div>
+      <div class="config__view is-loading" id="config-view">
+        <canvas id="config-canvas" aria-label="Foto della stanza con la pietra scelta" role="img"></canvas>
+        <div class="config__fallback" hidden><img src="assets/rooms/kitchen-d.jpg" alt="Cucina con isola e top in pietra naturale"></div>
+        <p class="config__demo">Design di esempio<span> · ambiente generato, pietre reali</span></p>
         <div class="config__label" aria-live="polite"><span id="cfg-fam">Palissandro® Blue</span><strong id="cfg-name">Palissandro® Blu Nuvolato</strong><em id="cfg-spec">Lucida · 3 cm</em></div>
         <div class="config__views">
           <button type="button" class="chip is-on" data-view="room">Vista stanza</button>
-          <button type="button" class="chip" data-view="detail">Dettaglio bordo</button>
+          <button type="button" class="chip" data-view="detail">Dettaglio</button>
         </div>
         <div class="compare" id="compare" hidden>
           <input type="range" min="0" max="1000" value="500" aria-label="Sposta la linea di confronto">
@@ -168,15 +168,9 @@
           <span class="field__label">Finitura</span>
           <div class="seg seg--full seg--4" id="cfg-finish"></div>
         </div>
-        <div class="field field--row">
-          <div>
-            <span class="field__label">Spessore</span>
-            <div class="seg" id="cfg-thick"></div>
-          </div>
-          <div id="cfg-front-wrap">
-            <span class="field__label">Ante</span>
-            <div class="dots" id="cfg-front"></div>
-          </div>
+        <div class="field">
+          <span class="field__label">Spessore</span>
+          <div class="seg" id="cfg-thick"></div>
         </div>
         <div class="config__actions">
           <button class="btn btn--line" type="button" id="cfg-compare">Confronta due pietre</button>
