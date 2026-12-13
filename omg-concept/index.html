@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="it" data-type="product">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marmo Palissandro® e graniti dell'Ossola · O.M.G. Ossola Marmi e Graniti</title>
+<meta name="description" content="Marmo Palissandro® da un'unica cava al mondo e graniti della Val d'Ossola. Scegli la pietra nel configuratore 3D e richiedi un preventivo su misura.">
+<meta name="page-type" content="product">
+<meta name="site-kind" content="other">
+<meta name="theme-color" content="#16171a">
+<meta property="og:title" content="Marmo Palissandro® e graniti dell'Ossola">
+<meta property="og:description" content="Una sola cava al mondo, a Crevoladossola. Scegli la pietra e guarda la tua cucina cambiare.">
+<meta property="og:image" content="assets/film/poster.jpg">
+<link rel="icon" href="assets/photos/logo.webp">
+<link rel="preload" href="assets/fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js","three/addons/":"./assets/vendor/three/addons/"}}</script>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<!-- Prototipo di proposta per O.M.G. Ossola Marmi e Graniti S.r.l. · design di esempio -->
+<a class="skip" href="#configuratore">Vai al configuratore</a>
+
+<header class="nav" id="nav">
+  <a class="nav__logo" href="#top" aria-label="O.M.G. Ossola Marmi e Graniti, inizio pagina">
+    <img src="assets/photos/logo.webp" alt="Gruppo Tosco Marmi" width="108" height="38">
+    <span>O.M.G.<small>Ossola Marmi e Graniti</small></span>
+  </a>
+  <nav class="nav__links" aria-label="Sezioni">
+    <a href="#palissandro">Palissandro®</a>
+    <a href="#configuratore">Configuratore</a>
+    <a href="#graniti">Graniti</a>
+    <a href="#prodotti">Prodotti</a>
+    <a href="#progetti">Progetti</a>
+  </nav>
+  <a class="btn btn--light nav__cta" href="#preventivo">Richiedi un preventivo</a>
+  <button class="nav__menu" aria-expanded="false" aria-controls="mobile-menu" aria-label="Apri il menu"><span></span><span></span></button>
+</header>
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <a href="#palissandro">Palissandro®</a><a href="#configuratore">Configuratore</a><a href="#graniti">Graniti</a><a href="#prodotti">Prodotti</a><a href="#progetti">Progetti</a><a href="#preventivo">Richiedi un preventivo</a>
+</div>
+
+<main id="top">
+  <!-- 1 · FILM A SCORRIMENTO: la rotella fa avanzare la storia del Palissandro® -->
+  <section class="film" id="film" aria-label="La storia del marmo Palissandro®">
+    <div class="film__stage">
+      <canvas class="film__canvas" aria-hidden="true"></canvas>
+      <img class="film__poster" src="assets/film/poster.jpg" alt="" aria-hidden="true">
+      <div class="film__shade" aria-hidden="true"></div>
+      <div class="film__sweep" aria-hidden="true"></div>
+
+      <div class="film__chapters">
+        <article class="chapter is-active" data-ch="0">
+          <p class="chapter__kicker">Val d'Ossola · oltre 30 anni di lavorazione</p>
+          <h1 class="chapter__title">Marmo Palissandro® e graniti dell'Ossola, su misura</h1>
+          <p class="chapter__text">Lastre, top cucina, scale e rivestimenti lavorati nel nostro stabilimento ai piedi delle Alpi.</p>
+          <div class="chapter__actions">
+            <a class="btn btn--light" href="#configuratore">Configura la tua cucina</a>
+            <button class="btn btn--ghost" type="button" data-play-film>Guarda il video</button>
+          </div>
+        </article>
+        <article class="chapter" data-ch="1">
+          <p class="chapter__kicker">Capitolo 2 · La cava</p>
+          <h2 class="chapter__title">Un'unica cava al mondo, a Crevoladossola</h2>
+          <p class="chapter__text">Il Palissandro® si estrae solo dalla cava di proprietà del Gruppo Tosco Marmi. Il certificato di autenticità garantisce ogni lastra.</p>
+        </article>
+        <article class="chapter" data-ch="2">
+          <p class="chapter__kicker">Capitolo 3 · La segheria</p>
+          <h2 class="chapter__title">Dal blocco grezzo alla lastra</h2>
+          <p class="chapter__text">La segheria interna taglia i blocchi in lastre, sempre disponibili in magazzino in diversi spessori e finiture.</p>
+        </article>
+        <article class="chapter" data-ch="3">
+          <p class="chapter__kicker">Capitolo 4 · I cristalli</p>
+          <h2 class="chapter__title">Cristalli che brillano nella pietra</h2>
+          <p class="chapter__text">Dolomite, flogopite e titanite accendono la superficie di minuscoli punti di luce. Tre famiglie di tonalità: White &amp; Beige, Blue, Exclusive.</p>
+        </article>
+        <article class="chapter" data-ch="4">
+          <p class="chapter__kicker">Capitolo 5 · Le finiture</p>
+          <h2 class="chapter__title">Lucida, levigata, spazzolata, rigata</h2>
+          <p class="chapter__text">Ogni lastra viene rifinita nei laboratori interni, coordinati dall'ufficio tecnico, per interni ed esterni.</p>
+        </article>
+        <article class="chapter" data-ch="5">
+          <p class="chapter__kicker">Capitolo 6 · La tua casa</p>
+          <h2 class="chapter__title">Ora la pietra la scegli tu</h2>
+          <p class="chapter__text">Prova le 21 pietre O.M.G. sulla tua cucina o sul tuo bagno e ricevi un preventivo su misura.</p>
+          <div class="chapter__actions"><a class="btn btn--light" href="#configuratore">Configura la tua cucina</a></div>
+        </article>
+      </div>
+
+      <ol class="film__progress" aria-label="Capitoli">
+        <li><button type="button" data-goto="0"><span>La valle</span></button></li>
+        <li><button type="button" data-goto="1"><span>La cava</span></button></li>
+        <li><button type="button" data-goto="2"><span>La segheria</span></button></li>
+        <li><button type="button" data-goto="3"><span>I cristalli</span></button></li>
+        <li><button type="button" data-goto="4"><span>Le finiture</span></button></li>
+        <li><button type="button" data-goto="5"><span>La casa</span></button></li>
+      </ol>
+      <p class="film__hint" aria-hidden="true"><span></span>Scorri per entrare nella pietra</p>
+      <div class="film__loading" aria-hidden="true"><i></i></div>
+    </div>
+  </section>
+
+  <!-- 2 · TONALITÀ PALISSANDRO® -->
+  <section class="tones" id="palissandro" aria-labelledby="tones-h">
+    <div class="wrap tones__grid">
+      <div class="tones__copy">
+        <h2 id="tones-h">Palissandro® in 11 tonalità</h2>
+        <p class="lead">Venature dal bianco puro ai beige, ai blu fino al nero. Passa il mouse sulla lastra: i cristalli si accendono come alla luce del sole.</p>
+        <div class="seg" role="tablist" aria-label="Famiglie di tonalità">
+          <button role="tab" aria-selected="true" data-fam="pal-white">White &amp; Beige</button>
+          <button role="tab" aria-selected="false" data-fam="pal-blue">Blue</button>
+          <button role="tab" aria-selected="false" data-fam="pal-excl">Exclusive</button>
+        </div>
+        <ul class="tones__list" id="tones-list"></ul>
+        <button class="btn btn--dark" type="button" id="tones-try">Prova in cucina</button>
+      </div>
+      <figure class="tones__slab" id="tones-slab">
+        <img class="tones__img is-on" alt="Lastra di marmo Palissandro® Classico" src="assets/stones/palissandro-classico.jpg">
+        <img class="tones__img" alt="" aria-hidden="true">
+        <canvas class="glints" aria-hidden="true"></canvas>
+        <div class="tones__name"><span id="tones-fam">White &amp; Beige</span><strong id="tones-name">Palissandro® Classico</strong></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 3 · CONFIGURATORE 3D -->
+  <section class="config" id="configuratore" aria-labelledby="config-h">
+    <div class="wrap config__head">
+      <h2 id="config-h">Configuratore: scegli la pietra, guarda la stanza cambiare</h2>
+      <p class="lead">Trascina per girare la stanza. Ogni pietra è la foto reale di una lastra O.M.G., in scala.</p>
+    </div>
+    <div class="config__body">
+      <div class="config__view" id="config-view">
+        <canvas id="config-canvas" aria-label="Anteprima 3D della stanza con la pietra scelta" role="img"></canvas>
+        <div class="config__fallback" hidden><img src="assets/photos/top-cucina.webp" alt="Top cucina in pietra naturale O.M.G."></div>
+        <div class="config__label" aria-live="polite"><span id="cfg-fam">Palissandro® Blue</span><strong id="cfg-name">Palissandro® Blu Nuvolato</strong><em id="cfg-spec">Lucida · 3 cm</em></div>
+        <div class="config__views">
+          <button type="button" class="chip is-on" data-view="room">Vista stanza</button>
+          <button type="button" class="chip" data-view="detail">Dettaglio bordo</button>
+        </div>
+        <div class="compare" id="compare" hidden>
+          <input type="range" min="0" max="1000" value="500" aria-label="Sposta la linea di confronto">
+          <div class="compare__tags"><span id="cmp-b">Pietra B</span><span id="cmp-a">Pietra A</span></div>
+        </div>
+      </div>
+
+      <aside class="config__panel" aria-label="Opzioni">
+        <div class="field">
+          <span class="field__label">Ambiente</span>
+          <div class="seg seg--full" id="cfg-room">
+            <button type="button" aria-pressed="true" data-room="cucina">Cucina</button>
+            <button type="button" aria-pressed="false" data-room="bagno">Bagno</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="field__label">Superficie</span>
+          <div class="chips" id="cfg-zones"></div>
+        </div>
+        <div class="field field--grow">
+          <span class="field__label">Pietra</span>
+          <div class="chips chips--fam" id="cfg-fams"></div>
+          <ul class="swatches" id="cfg-swatches"></ul>
+        </div>
+        <div class="field">
+          <span class="field__label">Finitura</span>
+          <div class="seg seg--full seg--4" id="cfg-finish"></div>
+        </div>
+        <div class="field field--row">
+          <div>
+            <span class="field__label">Spessore</span>
+            <div class="seg" id="cfg-thick"></div>
+          </div>
+          <div id="cfg-front-wrap">
+            <span class="field__label">Ante</span>
+            <div class="dots" id="cfg-front"></div>
+          </div>
+        </div>
+        <div class="config__actions">
+          <button class="btn btn--line" type="button" id="cfg-compare">Confronta due pietre</button>
+          <a class="btn btn--dark" href="#preventivo" id="cfg-quote">Richiedi il preventivo</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 4 · GRANITI -->
+  <section class="granites" id="graniti" aria-labelledby="gran-h">
+    <div class="wrap">
+      <div class="split-head">
+        <h2 id="gran-h">Graniti, beole e serizzo dell'Ossola</h2>
+        <p class="lead">Pietre dure, compatte e impermeabili, resistenti al gelo e al fuoco: per pavimenti, facciate, scale e piani cucina.</p>
+      </div>
+      <ul class="granites__grid" id="granites-grid"></ul>
+    </div>
+  </section>
+
+  <!-- 5 · PRODOTTI FINITI -->
+  <section class="products" id="prodotti" aria-labelledby="prod-h">
+    <div class="wrap">
+      <div class="split-head">
+        <h2 id="prod-h">Prodotti finiti su misura</h2>
+        <p class="lead">L'ufficio tecnico segue il progetto dal disegno alla posa, per case private, hotel e grandi spazi commerciali.</p>
+      </div>
+      <div class="products__grid">
+        <a class="card card--xl" href="#configuratore" data-room-link="cucina">
+          <div class="card__img"><img loading="lazy" src="assets/photos/top-cucina.webp" alt="Top cucina in granito scuro con lavello integrato"></div>
+          <div class="card__body"><h3>Top cucina</h3><p>Piani e isole a cascata, anche per ristoranti e hotel.</p></div>
+        </a>
+        <a class="card" href="#configuratore" data-room-link="bagno">
+          <div class="card__img"><img loading="lazy" src="assets/photos/bagno.webp" alt="Bagno con lavabo e mobile in Palissandro® Tigrato"></div>
+          <div class="card__body"><h3>Bagni</h3><p>Lavabi, vasche e rivestimenti dalla stessa lastra.</p></div>
+        </a>
+        <a class="card" href="#preventivo">
+          <div class="card__img"><img loading="lazy" src="assets/photos/scale.webp" alt="Scala a chiocciola con gradini in marmo"></div>
+          <div class="card__body"><h3>Scale</h3><p>A chiocciola, a sbalzo o autoportanti.</p></div>
+        </a>
+        <a class="card" href="#preventivo">
+          <div class="card__img"><img loading="lazy" src="assets/photos/tavoli.webp" alt="Tavolo rotondo in marmo Palissandro®"></div>
+          <div class="card__body"><h3>Tavoli</h3><p>Per interni ed esterni, in ogni dimensione.</p></div>
+        </a>
+        <a class="card" href="#preventivo">
+          <div class="card__img"><img loading="lazy" src="assets/photos/palissandro-esterno.webp" alt="Patio pavimentato e rivestito in marmo Palissandro®"></div>
+          <div class="card__body"><h3>Esterni e arredo urbano</h3><p>Pavimenti, facciate e piazze che reggono il gelo.</p></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · PROGETTI -->
+  <section class="project" id="progetti" aria-labelledby="proj-h">
+    <div class="project__media"><img loading="lazy" src="assets/photos/vittorio-residence.webp" alt="Ingresso della Vittorio Residence a Bangkok con pavimento in pietra naturale O.M.G."></div>
+    <div class="project__copy">
+      <p class="chapter__kicker">Progetto</p>
+      <h2 id="proj-h">Vittorio Residence, Bangkok</h2>
+      <p>Pavimenti in pietra naturale O.M.G. per l'ingresso di una residenza in Thailandia. Il gruppo fornisce lastre rifinite e tagliate su misura a costruttori e architetti in tutto il mondo.</p>
+      <a class="link-arrow" href="https://gruppotoscomarmi.com/progetti/progetti-nel-mondo/" target="_blank" rel="noopener">Vedi i progetti del Gruppo Tosco Marmi <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+  </section>
+
+  <!-- 7 · PREVENTIVO GUIDATO -->
+  <section class="quote" id="preventivo" aria-labelledby="quote-h">
+    <div class="wrap quote__grid">
+      <div class="quote__intro">
+        <h2 id="quote-h">Preventivo su misura in 4 passi</h2>
+        <p class="lead">Le scelte del configuratore sono già inserite. L'ufficio tecnico risponde con prezzo, tempi e campioni.</p>
+        <figure class="quote__card">
+          <div class="quote__shot"><img id="q-shot" alt="La tua configurazione" src="assets/photos/top-cucina.webp"></div>
+          <dl class="quote__sum" id="q-sum"></dl>
+        </figure>
+      </div>
+
+      <form class="wizard" id="wizard" novalidate>
+        <ol class="wizard__steps" aria-label="Passi">
+          <li class="is-on">Pietra</li><li>Misure</li><li>Progetto</li><li>Contatti</li>
+        </ol>
+
+        <fieldset class="step is-on" data-step="0">
+          <legend>La tua pietra</legend>
+          <div class="q-stone" id="q-stone"></div>
+          <label class="f"><span>Pietra</span><select name="pietra" id="q-pietra"></select></label>
+          <div class="f-row">
+            <label class="f"><span>Finitura</span><select name="finitura" id="q-finitura"></select></label>
+            <label class="f"><span>Spessore</span><select name="spessore" id="q-spessore"><option value="2">2 cm</option><option value="3" selected>3 cm</option><option value="6">6 cm</option></select></label>
+          </div>
+          <label class="f"><span>Ambiente</span><select name="ambiente" id="q-ambiente"><option>Cucina</option><option>Bagno</option><option>Scala</option><option>Pavimento o rivestimento</option><option>Esterni</option></select></label>
+        </fieldset>
+
+        <fieldset class="step" data-step="1">
+          <legend>Le misure, anche indicative</legend>
+          <div class="f-row">
+            <label class="f"><span>Lunghezza piano (cm)</span><input name="lunghezza" type="number" inputmode="numeric" min="40" max="2000" value="420"></label>
+            <label class="f"><span>Profondità (cm)</span><input name="profondita" type="number" inputmode="numeric" min="20" max="200" value="64"></label>
+          </div>
+          <label class="check"><input type="checkbox" name="isola" checked> <span>Isola con fianchi a cascata (260 × 100 cm)</span></label>
+          <label class="check"><input type="checkbox" name="schienale" checked> <span>Schienale alto 62 cm</span></label>
+          <p class="q-area">Superficie stimata: <strong id="q-area">0,0 m²</strong> di pietra, circa <strong id="q-slabs">0</strong> lastre.</p>
+        </fieldset>
+
+        <fieldset class="step" data-step="2">
+          <legend>Il progetto</legend>
+          <div class="radio-cards">
+            <label><input type="radio" name="chi" value="Privato" checked><span>Privato</span></label>
+            <label><input type="radio" name="chi" value="Architetto o designer"><span>Architetto o designer</span></label>
+            <label><input type="radio" name="chi" value="Impresa o costruttore"><span>Impresa o costruttore</span></label>
+          </div>
+          <div class="f-row">
+            <label class="f"><span>Città del cantiere</span><input name="citta" type="text" autocomplete="address-level2"></label>
+            <label class="f"><span>Quando</span><select name="quando"><option>Entro 3 mesi</option><option>3–6 mesi</option><option>Oltre 6 mesi</option><option>Sto solo valutando</option></select></label>
+          </div>
+          <label class="check"><input type="checkbox" name="campioni"> <span>Voglio ricevere i campioni della pietra</span></label>
+        </fieldset>
+
+        <fieldset class="step" data-step="3">
+          <legend>Dove ti rispondiamo</legend>
+          <label class="f"><span>Nome e cognome</span><input name="nome" type="text" autocomplete="name" required><small class="err">Scrivi il tuo nome</small></label>
+          <label class="f"><span>Email</span><input name="email" type="email" autocomplete="email" required><small class="err">Scrivi un'email valida, ad esempio nome@dominio.it</small></label>
+          <label class="f"><span>Note</span><textarea name="note" rows="3"></textarea></label>
+          <label class="check"><input type="checkbox" name="privacy" required> <span>Accetto il trattamento dei dati per ricevere il preventivo</span><small class="err">Serve il consenso per inviare la richiesta</small></label>
+        </fieldset>
+
+        <div class="step step--done" data-step="4" hidden>
+          <h3>Richiesta pronta</h3>
+          <p>Abbiamo aperto la tua email con il riepilogo e l'anteprima da inviare all'ufficio commerciale. Puoi anche scaricare l'immagine della tua configurazione.</p>
+          <a class="btn btn--line" id="q-download" download="la-mia-cucina-omg.jpg" href="#">Scarica l'anteprima</a>
+        </div>
+
+        <div class="wizard__nav">
+          <button class="btn btn--line" type="button" id="w-back" hidden>Indietro</button>
+          <button class="btn btn--dark" type="button" id="w-next">Avanti</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div>
+      <img src="assets/photos/logo.webp" alt="Gruppo Tosco Marmi" width="140" height="49">
+      <p>O.M.G. Ossola Marmi e Graniti S.r.l.<br>Parte del Gruppo Tosco Marmi<br>Crevoladossola, Val d'Ossola</p>
+    </div>
+    <nav aria-label="Pietre"><strong>Pietre</strong><a href="#palissandro">Palissandro®</a><a href="#graniti">Graniti e beole</a><a href="#graniti">Serizzo</a></nav>
+    <nav aria-label="Servizi"><strong>Servizi</strong><a href="#configuratore">Configuratore</a><a href="#prodotti">Prodotti finiti</a><a href="#preventivo">Preventivo</a></nav>
+    <nav aria-label="Gruppo"><strong>Gruppo</strong><a href="https://omgdomo.it/azienda/" target="_blank" rel="noopener">Azienda</a><a href="https://omgdomo.it/lavorazioni/" target="_blank" rel="noopener">Lavorazioni</a><a href="https://omgdomo.it/contatti/" target="_blank" rel="noopener">Contatti</a></nav>
+  </div>
+  <div class="wrap footer__legal">
+    <span>© 2026 O.M.G. Ossola Marmi e Graniti · Palissandro® è un marchio registrato</span>
+    <span>Design di esempio · proposta di restyling · foto e materiali da omgdomo.it</span>
+  </div>
+</footer>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

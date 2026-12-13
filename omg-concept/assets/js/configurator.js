@@ -96,7 +96,7 @@ function box(w, h, d, mat, x, y, z, r = 0) {
 function buildKitchen(ctx) {
   const g = new THREE.Group();
   const { zones, fronts } = ctx;
-  const wall = plain(0xe7e2da, 0.95);
+  const wall = plain(0xd8d0c4, 0.95);
   const T = ctx.state.thick / 100;
 
   g.add(box(9, 0.02, 7, zones.pavimento, 0, -0.01, 0));
@@ -158,13 +158,13 @@ function buildKitchen(ctx) {
   bowl.rotation.x = Math.PI; bowl.position.set(iX - 0.6, baseH + T + 0.16, iZ + 0.1); bowl.castShadow = true; g.add(bowl);
   const vase = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.3, 24), plain(0x5a4636, 0.4)); vase.position.set(runX + 1.5, baseH + T + 0.15, -1.75); vase.castShadow = true; g.add(vase);
 
-  return { group: g, target: new THREE.Vector3(0.1, 0.95, -0.4), cam: new THREE.Vector3(3.6, 2.35, 4.3), detail: { pos: new THREE.Vector3(iX + 1.9, baseH + 0.35, iZ + 1.15), target: new THREE.Vector3(iX + 1.2, baseH, iZ + 0.2) } };
+  return { group: g, target: new THREE.Vector3(0.1, 0.95, -0.4), cam: new THREE.Vector3(4.3, 2.55, 5.1), detail: { pos: new THREE.Vector3(iX + 1.9, baseH + 0.35, iZ + 1.15), target: new THREE.Vector3(iX + 1.2, baseH, iZ + 0.2) } };
 }
 
 function buildBath(ctx) {
   const g = new THREE.Group();
   const { zones } = ctx;
-  const wall = plain(0xe9e4dd, 0.95);
+  const wall = plain(0xd8d0c4, 0.95);
   const T = ctx.state.thick / 100;
   g.add(box(7, 0.02, 6, zones.pavimento, 0, -0.01, 0));
   g.add(box(4.2, 3, 0.04, zones.rivestimento, 0, 1.5, -1.98));
@@ -201,7 +201,7 @@ function buildBath(ctx) {
   water.rotation.x = -Math.PI / 2; water.position.y = 0.42; tub.add(water);
   tub.position.set(-1.7, 0, 0.1); g.add(tub);
   const towel = box(0.5, 0.06, 0.3, plain(0xf1ece4, 1), 0.85, 0.83 + T + 0.03, -1.64, 0.02); g.add(towel);
-  return { group: g, target: new THREE.Vector3(-0.4, 0.9, -0.9), cam: new THREE.Vector3(2.7, 1.9, 3.4), detail: { pos: new THREE.Vector3(1.4, 1.25, -0.6), target: new THREE.Vector3(0.25, 0.85, -1.66) } };
+  return { group: g, target: new THREE.Vector3(-0.4, 0.9, -0.9), cam: new THREE.Vector3(3.2, 2.0, 3.9), detail: { pos: new THREE.Vector3(1.4, 1.25, -0.6), target: new THREE.Vector3(0.25, 0.85, -1.66) } };
 }
 
 export const ROOMS = {
@@ -218,7 +218,7 @@ export function createConfigurator(canvas, opts = {}) {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 0.92;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -282,9 +282,10 @@ export function createConfigurator(canvas, opts = {}) {
 
   // Cambio pietra con lama di luce che attraversa la stanza
   async function setStone(id, zone = state.zone) {
-    const s = byId(id); const t = await stoneTex(s, renderer);
+    const s = byId(id);
     const targets = zonesFor(zone);
     targets.forEach((z) => (state.stones[z] = id));
+    const t = await stoneTex(s, renderer);
     if (!t) return;
     const mats = targets.map((z) => zones[z].userData.u);
     if (tween) tween.progress(1);
@@ -377,7 +378,6 @@ export function createConfigurator(canvas, opts = {}) {
     const dt = Math.min(0.05, (t - last) / 1000); last = t;
     idle += dt;
     // la stanza "respira": dopo 4 s senza interazione la camera oscilla appena
-    if (!reduce && idle > 4 && !compare.on) controls.azimuthAngle !== undefined;
     if (!reduce && idle > 4 && !compare.on) {
       const a = Math.sin(t / 5200) * 0.0009;
       const off = camera.position.clone().sub(controls.target);
@@ -403,7 +403,7 @@ export function createConfigurator(canvas, opts = {}) {
   resize();
   // pre-carica le texture delle pietre in sottofondo
   const idleLoad = () => STONES.forEach((s) => stoneTex(s, renderer));
-  (window.requestIdleCallback || setTimeout)(idleLoad, 1500);
+  setTimeout(idleLoad, 1500);
 
   return {
     state, ROOMS, setStone, compare, view, snapshot, setFront, FRONTS,
