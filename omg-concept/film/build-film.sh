@@ -33,5 +33,5 @@ off=$(echo "$t-1" | bc)
 f+="[fv][e]xfade=transition=fadeblack:duration=1:offset=$off,format=yuv420p[v];"
 TOT=$(echo "$off+4.5" | bc)
 f+="[$((idx+1)):a]atrim=0:$TOT,afade=t=out:st=$(echo "$TOT-3" | bc):d=3,aformat=sample_rates=48000[a]"
-ffmpeg -v error -y "${in[@]}" -filter_complex "$f" -map "[v]" -map "[a]" -c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 160k ../assets/film/omg-film.mp4
+ffmpeg -v error -y "${in[@]}" -filter_complex "$f" -map "[v]" -map "[a]" -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 160k ../assets/film/omg-film.mp4
 echo "film: $(dur ../assets/film/omg-film.mp4)s  $(du -h ../assets/film/omg-film.mp4 | cut -f1)"
