@@ -69,7 +69,7 @@ h3 { font-size: 24px; }
 .film__canvas, .film__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .film__poster { transition: opacity 600ms; }
 .film.is-ready .film__poster { opacity: 0; }
-.film__shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,10,12,.72) 0%, rgba(10,10,12,.35) 42%, rgba(10,10,12,0) 70%), linear-gradient(0deg, rgba(10,10,12,.45), rgba(10,10,12,0) 30%); pointer-events: none; }
+.film__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,12,.55) 0, rgba(10,10,12,0) 150px), linear-gradient(90deg, rgba(10,10,12,.8) 0%, rgba(10,10,12,.42) 42%, rgba(10,10,12,0) 72%), linear-gradient(0deg, rgba(10,10,12,.45), rgba(10,10,12,0) 30%); pointer-events: none; }
 .film__sweep { position: absolute; inset: -20% -40%; background: linear-gradient(105deg, transparent 40%, rgba(255,244,225,.0) 45%, rgba(255,244,225,.55) 50%, rgba(255,244,225,0) 55%, transparent 60%); transform: translateX(-60%); opacity: 0; pointer-events: none; mix-blend-mode: screen; }
 .film__chapters { position: absolute; inset: 0; display: grid; align-items: center; padding: var(--nav-h) var(--gut) 0; }
 .chapter { grid-area: 1 / 1; max-width: 640px; opacity: 0; visibility: hidden; }
@@ -101,7 +101,7 @@ h3 { font-size: 24px; }
 .tones { padding: clamp(80px, 11vh, 140px) 0; min-height: 100vh; display: grid; align-items: center; }
 .tones__grid { display: grid; grid-template-columns: minmax(320px, 5fr) 7fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
 .seg { display: inline-flex; border: 1px solid var(--line); background: var(--surface); padding: 3px; gap: 2px; margin-top: 30px; }
-.seg button { border: 0; background: none; min-height: 40px; padding: 0 16px; font-size: 14px; font-weight: 600; color: var(--muted); transition: background-color 200ms var(--ease), color 200ms var(--ease); }
+.seg button { border: 0; background: none; min-height: 40px; padding: 0 16px; font-size: 14px; font-weight: 600; white-space: nowrap; color: var(--muted); transition: background-color 200ms var(--ease), color 200ms var(--ease); }
 .seg button[aria-selected="true"], .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .seg button:not([aria-selected="true"]):not([aria-pressed="true"]):hover { color: var(--ink); background: rgba(23,23,26,.05); }
 .tones__list { list-style: none; margin: 18px 0 30px; padding: 0; border-top: 1px solid var(--line); }
@@ -162,7 +162,7 @@ h3 { font-size: 24px; }
 .dots { display: flex; gap: 8px; }
 .dots button { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(0,0,0,.15); }
 .dots button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--ink); }
-.config__actions { display: grid; gap: 8px; margin-top: auto; }
+.config__actions { display: grid; gap: 8px; margin-top: auto; position: sticky; bottom: -22px; padding: 14px 0 22px; margin-bottom: -22px; background: linear-gradient(to bottom, rgba(251,250,247,0), var(--surface) 22%); }
 
 /* ---------- graniti ---------- */
 .granites { padding: clamp(80px, 11vh, 140px) 0; }
