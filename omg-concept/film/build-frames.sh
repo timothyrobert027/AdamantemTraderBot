@@ -36,7 +36,7 @@ ffmpeg -v error -y -i "$OUT/d/f0001.webp" -q:v 3 "$OUT/poster.jpg"
 cat > "$OUT/film.json" <<J
 { "clips": 6, "perClip": $PER, "fps": $FPS, "total": $n,
   "segments": [${segs%,}],
-  "sets": { "d": { "dir": "assets/film/d", "w": 1280, "h": 720 }, "m": { "dir": "assets/film/m", "w": 854, "h": 480 }, "p": { "dir": "assets/film/p", "w": 540, "h": 960 } } }
+  "sets": { "d": { "dir": "assets/film/d", "w": 1920, "h": 1080 }, "m": { "dir": "assets/film/m", "w": 854, "h": 480 }, "p": { "dir": "assets/film/p", "w": 540, "h": 960 } } }
 J
 rm -rf film/tmp/seq
 echo "frames: $n  desktop: $(du -sh $OUT/d | cut -f1)  mobile: $(du -sh $OUT/m | cut -f1)"

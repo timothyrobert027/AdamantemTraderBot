@@ -114,18 +114,20 @@ async function initFilm() {
     ctx.globalAlpha = 1;
   }
   let drawn = -2;
-  function draw(i, prevI, mix) {
+  function draw(i, prevI, mix, nx = -1, fr = 0) {
     if (i !== want) { dir = i > want ? 1 : -1; want = i; }
     prefetch(i);
     const [ai, a] = nearest(i); if (!a) return;
     if (prevI >= 0 && mix < 1) { prefetch(prevI); const [, b] = nearest(prevI); if (b) cover(b); cover(a, mix); }
     else cover(a);
+    if (nx >= 0 && ai === i && cache.has(nx)) cover(cache.get(nx), fr);
     drawn = ai;
   }
   function size() {
-    const dpr = Math.min(devicePixelRatio || 1, small ? 1.6 : 1.25);
-    canvas.width = Math.round(canvas.clientWidth * dpr);
-    canvas.height = Math.round(canvas.clientHeight * dpr);
+    // risoluzione del canvas pari a quella dei fotogrammi (oltre non aggiunge dettaglio)
+    const dpr = Math.min(devicePixelRatio || 1, small ? 1.6 : 2, (small ? 1100 : 2100) / Math.max(1, canvas.clientWidth, canvas.clientHeight * (small ? 0.5625 : 1.78)));
+    canvas.width = Math.round(canvas.clientWidth * Math.max(1, dpr));
+    canvas.height = Math.round(canvas.clientHeight * Math.max(1, dpr));
     render(true);
   }
 
@@ -159,13 +161,17 @@ async function initFilm() {
     const p = cur;
     const pos = p * C; const c = Math.min(C - 1, Math.floor(pos)); const t = pos - c;
     const S = seg[c], B = S.bridge > 0 ? 0.66 : 1;
-    const fi = t < B ? S.start + Math.round(timeOf(t / B) * (S.clip - 1))
-      : S.start + S.clip + Math.min(S.bridge - 1, Math.round(((t - B) / (1 - B)) * (S.bridge - 1)));
+    // posizione continua nel film: tra due fotogrammi si sfuma, così il movimento resta fluido
+    const ff = t < B ? S.start + timeOf(t / B) * (S.clip - 1)
+      : S.start + S.clip + Math.min(S.bridge - 1, ((t - B) / (1 - B)) * (S.bridge - 1));
+    const fi = Math.floor(ff); const fr = Math.round((ff - fi) * 8) / 8;
+    const last = S.start + S.clip + S.bridge - 1;
     let prevI = -1, mix = 1;
     // dissolvenza solo se manca il passaggio continuo
     if (c > 0 && !seg[c - 1].bridge && t < 0.08) { prevI = S.start - 1; mix = t / 0.08; }
-    const key = `${fi}|${prevI}|${mix.toFixed(2)}`;
-    if (force || key !== lastKey || drawn !== fi && cache.has(fi)) { draw(fi, prevI, mix); lastKey = key; }
+    const nx = !small && fr > 0 && fi < last ? fi + 1 : -1;
+    const key = `${fi}|${nx}|${fr}|${prevI}|${mix.toFixed(2)}`;
+    if (force || key !== lastKey || drawn !== fi && cache.has(fi)) { draw(fi, prevI, mix, nx, fr); lastKey = key; }
     // testo visibile dalla fine della planata a poco prima del capitolo successivo
     const B2 = seg[c].bridge > 0 ? 0.6 : 0.92;
     const show = c === 0 ? t < B2 : t > 0.1 && t < B2;
