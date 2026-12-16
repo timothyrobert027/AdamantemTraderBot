@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vitralia dashboard di crescita</title>
+<meta name="claude:search" content="Dashboard interattiva di crescita per uno studio web: cursori per dipendenti, agenti di intelligenza artificiale, contatti al giorno e mercato ricalcolano con animazione siti all'anno, fatturato, spese, tasse e netto per socio. Grafico della crescita anno per anno, schema del team e flusso dai contatti al guadagno. Simile a un simulatore di business plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@600;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#0b0b0b,#f5efe9);--soft:light-dark(#5d5753,#b8aca4);--line:light-dark(#e6e1dd,#2c2420);--acc:light-dark(#ff4a1c,#ff6a3d);--acc2:light-dark(#ffd9cc,#4a1f12);--card:light-dark(#f6f3f1,#1b1411)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5.4vw,52px);max-width:22ch}
+h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:14px}
+p{margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+header.band{padding-bottom:0}
+.top{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between;margin-bottom:18px}
+.brand{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:22px}
+.capi{color:var(--soft)}
+.capi b{color:var(--ink)}
+.lead{color:var(--soft);margin-top:12px;max-width:62ch}
+.hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;margin-top:20px;align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+#chart{width:100%;height:clamp(260px,40vw,420px);display:block}
+.ctl{background:var(--card);border-radius:16px;padding:18px}
+.ctl label{display:block;font-weight:600;margin-top:14px}
+.ctl label:first-of-type{margin-top:4px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.row output{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:22px;color:var(--acc)}
+.hint{color:var(--soft);font-size:13px}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc);margin:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.seg button{flex:1 1 auto;min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;font:600 15px "Instrument Sans",sans-serif;padding:0 12px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.kpi{padding:16px 16px 18px 0}
+.kpi .big{font-size:clamp(30px,4vw,46px)}
+.kpi.hi .big{color:var(--acc)}
+.kpi span{display:block;color:var(--soft);font-size:14px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.flow{display:grid;gap:8px}
+.fr{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) minmax(0,7.5em);gap:10px;align-items:center}
+.fr .bar{height:30px;background:var(--line);border-radius:6px;overflow:hidden}
+.fr .bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.fr.in i{background:var(--acc)}
+.fr.out i{background:var(--soft)}
+.fr.net i{background:var(--acc)}
+.fr b{text-align:right;font-variant-numeric:tabular-nums}
+.fr.net b,.fr.net em{font-weight:800}
+.fr em{font-style:normal}
+#team{width:100%;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--soft);font-size:14px;margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font-weight:600;color:var(--soft)}
+tr.tot td{font-weight:700}
+tr.net td{font-weight:800;color:var(--acc)}
+details{background:var(--card);border-radius:14px;padding:14px 18px;margin-top:22px}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+details ul{margin:10px 0 0;padding-left:20px;color:var(--soft)}
+.note{color:var(--soft);font-size:13px;margin-top:10px}
+footer{border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){.fr .bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="top"><span class="brand">Vitralia Web Studio</span><span class="capi">Capi: <b>Rob</b> e <b>Dj</b></span></div>
+  <h1 id="headline">Con questo team Vitralia fa 500 siti l'anno</h1>
+  <p class="lead" id="sub">Muovi i cursori: siti, fatturato, spese, tasse e netto per Rob e Dj si ricalcolano subito. È una proiezione, non una previsione.</p>
+ </div>
+</header>
+
+<section class="band" style="padding-top:12px">
+ <div class="wrap hero">
+  <div>
+   <svg id="chart" role="img" aria-label="Crescita anno per anno: fatturato e netto ai soci"></svg>
+   <div class="legend"><span><i style="background:var(--acc)"></i>Fatturato</span><span><i style="background:var(--ink)"></i>Netto in tasca a Rob e Dj</span></div>
+  </div>
+  <form class="ctl" id="ctl" onsubmit="return false">
+   <span class="hint">Mercato</span>
+   <div class="seg" id="mkt">
+    <button type="button" data-m="vs" aria-pressed="false">Vallese</button>
+    <button type="button" data-m="ro" aria-pressed="false">Romandia</button>
+    <button type="button" data-m="eu" aria-pressed="true">Europa</button>
+   </div>
+   <label for="emp"><span class="row">Persone che lavorano per noi <output id="oEmp">10</output></span></label>
+   <input type="range" id="emp" min="0" max="30" step="1" value="10">
+   <label for="ag"><span class="row">Agenti Grok nel sistema <output id="oAg">0</output></span></label>
+   <input type="range" id="ag" min="0" max="40" step="1" value="0">
+   <label for="ct"><span class="row">Contatti nuovi al giorno <output id="oCt">410</output></span></label>
+   <input type="range" id="ct" min="0" max="1500" step="10" value="410">
+   <label for="mk"><span class="row">Altre spese (marketing, strumenti) <output id="oMk">0%</output></span></label>
+   <input type="range" id="mk" min="0" max="20" step="1" value="0">
+   <span class="hint">Scenari pronti</span>
+   <div class="seg" id="pre">
+    <button type="button" data-p="0">Oggi</button>
+    <button type="button" data-p="1">Vallese</button>
+    <button type="button" data-p="2">Europa realistico</button>
+    <button type="button" data-p="3">Europa massimo</button>
+   </div>
+  </form>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <div class="kpis" id="kpis"></div>
+  <p class="note" id="limit"></p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap grid2">
+  <div>
+   <h2 id="flowT">Dai contatti al guadagno</h2>
+   <div class="flow" id="flow"></div>
+  </div>
+  <div>
+   <h2 id="teamT">Il team</h2>
+   <svg id="team" role="img" aria-label="Schema del team: Rob e Dj, dipendenti e agenti Grok"></svg>
+   <div class="legend"><span><i style="background:var(--acc)"></i>Capi</span><span><i style="background:var(--ink)"></i>Persone</span><span><i style="background:var(--soft)"></i>Agenti Grok</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>I conti di un anno al picco</h2>
+  <div class="scroll"><table id="tab"></table></div>
+  <details>
+   <summary>Le ipotesi del modello</summary>
+   <ul>
+    <li>Produzione: Rob e Dj fanno 30 siti l'anno ciascuno, ogni dipendente 44, ogni agente Grok aggiunge 12 siti di capacità e 60 contatti automatici al giorno.</li>
+    <li>Vendita: 0,45% dei contatti diventa cliente, più il 25% in più dal passaparola; 220 giorni lavorativi.</li>
+    <li>Tetto del mercato raggiungibile: Vallese 120 siti l'anno, Romandia 500, Europa 1'250.</li>
+    <li>Prezzo medio a sito: Vallese 2'800 CHF, Romandia 2'600, Europa 2'200. Costo di produzione: 15 EUR per un sito da 2'490 CHF, in proporzione al prezzo.</li>
+    <li>Manutenzione: ogni sito venduto porta circa 2 clienti attivi in manutenzione (accumulo di 2 anni), a 48 CHF al mese nel Vallese e in Romandia, 42 in Europa.</li>
+    <li>Dipendenti: 4'500 CHF netti al mese, circa 5'950 di costo per l'azienda con gli oneri, 12 mensilità. Agente Grok: circa 150 CHF al mese ciascuno (stima).</li>
+    <li>Tasse: circa 17% di imposta sull'utile nel Vallese; circa 30% in tutto se il guadagno va a Rob e Dj. Da verificare con una fiduciaria.</li>
+    <li>Crescita: il team raggiunge la dimensione scelta in 5 anni (20%, 40%, 65%, 85%, 100%).</li>
+   </ul>
+  </details>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap"><p class="note">Proiezione costruita sull'analisi "Vitralia – Concorrenza e mercato". Oggi Vitralia ha zero clienti paganti: ogni cifra parte dal primo.</p></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const M={vs:{n:'Vallese',cap:120,price:2800,maint:48},ro:{n:'Romandia',cap:500,price:2600,maint:48},eu:{n:'Europa',cap:1250,price:2200,maint:42}};
+const PRE=[{m:'vs',emp:0,ag:0,ct:30,mk:0},{m:'vs',emp:2,ag:0,ct:100,mk:0},{m:'eu',emp:10,ag:0,ct:410,mk:0},{m:'eu',emp:28,ag:0,ct:1020,mk:0}];
+const RAMP=[.2,.4,.65,.85,1,1],YEARS=[2027,2028,2029,2030,2031,2032];
+const EMP=4500/0.87*1.15*12,AGC=150*12,EUR=0.94;
+let S={m:'eu',emp:10,ag:0,ct:410,mk:0};
+const chf=v=>(Math.abs(v)<0.5?0:Math.round(v)).toLocaleString('de-CH');
+const short=v=>Math.abs(v)>=1e6?(v/1e6).toLocaleString('de-CH',{maximumFractionDigits:2})+' mio':Math.round(v/1000)+'k';
+
+function calc(s,f){
+ const m=M[s.m],emp=s.emp*f,ag=s.ag*f;
+ const prod=60+emp*44+ag*12;
+ const sales=(s.ct*f+ag*60)*220*0.0045*1.25;
+ const sites=Math.max(0,Math.min(prod,sales,m.cap));
+ const lim=sites>=m.cap-0.5?'mercato':sites>=prod-0.5?'produzione':'vendite';
+ const proj=sites*m.price,clients=sites*2,maint=clients*m.maint*12,rev=proj+maint;
+ const siteCost=proj*15/2490*EUR,staff=emp*EMP,agents=ag*AGC,other=rev*s.mk/100;
+ const costs=siteCost+staff+agents+other,profit=rev-costs;
+ const corpTax=Math.max(0,profit)*0.17,net=profit>0?profit*0.70:profit;
+ return {sites,prod,sales,lim,proj,clients,maint,rev,siteCost,staff,agents,other,costs,profit,corpTax,net,emp,ag};
+}
+
+/* animated numbers */
+let shown=null,anim=0;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tweenTo(target){
+ const from=shown||target,t0=performance.now(),D=reduce?0:650;
+ cancelAnimationFrame(anim);
+ const step=t=>{const k=D?Math.min(1,(t-t0)/D):1,e=1-(1-k)**3;
+  const cur=target.map((y,i)=>{const a=from[i]||y,o={};for(const key in y)o[key]=typeof y[key]==='number'?a[key]+(y[key]-a[key])*e:y[key];return o;});
+  paint(cur);if(k<1)anim=requestAnimationFrame(step);else shown=target;};
+ anim=requestAnimationFrame(step);
+}
+
+function drawChart(rows){
+ const svg=$('chart'),W=svg.clientWidth||700,H=svg.clientHeight||380,pl=8,pr=8,pt=40,pb=34;
+ const max=Math.max(1,...rows.map(r=>r.rev))*1.15;
+ const x=i=>pl+i*(W-pl-pr)/(rows.length-1),y=v=>pt+(H-pt-pb)*(1-Math.max(0,v)/max);
+ const area=`M${x(0)},${H-pb} `+rows.map((r,i)=>`L${x(i)},${y(r.rev)}`).join(' ')+` L${x(rows.length-1)},${H-pb} Z`;
+ const line=rows.map((r,i)=>`${i?'L':'M'}${x(i)},${y(r.net)}`).join(' ');
+ const last=rows.at(-1);
+ svg.innerHTML=`<path d="${area}" fill="var(--acc)"/>`+
+ `<path d="${line}" fill="none" stroke="var(--ink)" stroke-width="3"/>`+
+ rows.map((r,i)=>`<circle cx="${x(i)}" cy="${y(r.net)}" r="4" fill="var(--ink)"><title>${YEARS[i]}: fatturato ${chf(r.rev)} CHF, netto ${chf(r.net)} CHF</title></circle>`+
+  `<text x="${x(i)}" y="${H-10}" text-anchor="${i===0?'start':i===rows.length-1?'end':'middle'}" fill="var(--soft)" font-size="13">${YEARS[i]}</text>`).join('')+
+ `<text x="${W-pr}" y="${Math.max(18,y(last.rev)-12)}" text-anchor="end" fill="var(--ink)" font-size="15" font-weight="700">${short(last.rev)} di fatturato</text>`+
+ `<text x="${W-pr}" y="${Math.min(H-pb-8,y(last.net)+22)}" text-anchor="end" fill="var(--ink)" font-size="14">${short(last.net)} netti</text>`;
+}
+
+function drawTeam(r){
+ const svg=$('team'),W=svg.clientWidth||520,emp=Math.round(r.emp),ag=Math.round(r.ag);
+ const per=Math.max(6,Math.floor((W-20)/34)),rowsE=Math.ceil(emp/per),rowsA=Math.ceil(ag/per);
+ const yE=120,yA=yE+Math.max(1,rowsE)*46+40,H=yA+Math.max(1,rowsA)*40+20;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';
+ const person=(cx,cy,c,s=1)=>`<g transform="translate(${cx},${cy}) scale(${s})"><circle cy="-12" r="7" fill="${c}"/><path d="M-11,12 Q-11,-2 0,-2 Q11,-2 11,12 Z" fill="${c}"/></g>`;
+ const bot=(cx,cy)=>`<g transform="translate(${cx},${cy})"><rect x="-10" y="-14" width="20" height="16" rx="4" fill="var(--soft)"/><circle cx="-4" cy="-6" r="2" fill="var(--bg)"/><circle cx="4" cy="-6" r="2" fill="var(--bg)"/><rect x="-8" y="4" width="16" height="8" rx="2" fill="var(--soft)"/><line x1="0" y1="-14" x2="0" y2="-19" stroke="var(--soft)" stroke-width="2"/></g>`;
+ let s='';
+ const cx=W/2;
+ s+=person(cx-60,44,'var(--acc)',1.5)+person(cx+60,44,'var(--acc)',1.5);
+ s+=`<text x="${cx-60}" y="84" text-anchor="middle" fill="var(--ink)" font-weight="700" font-size="15">Rob</text><text x="${cx+60}" y="84" text-anchor="middle" fill="var(--ink)" font-weight="700" font-size="15">Dj</text>`;
+ s+=`<line x1="${cx}" y1="92" x2="${cx}" y2="${yE-24}" stroke="var(--line)" stroke-width="2"/>`;
+ s+=`<text x="10" y="${yE-18}" fill="var(--soft)" font-size="13">Persone: ${emp} · ${Math.round(r.emp*44)} siti/anno di capacità</text>`;
+ for(let i=0;i<emp;i++)s+=person(24+(i%per)*34,yE+14+Math.floor(i/per)*46,'var(--ink)');
+ if(!emp)s+=`<text x="10" y="${yE+16}" fill="var(--soft)" font-size="14">Nessun dipendente: lavorano solo Rob e Dj</text>`;
+ s+=`<text x="10" y="${yA-18}" fill="var(--soft)" font-size="13">Agenti Grok: ${ag} · ${Math.round(r.ag*60)} contatti automatici al giorno</text>`;
+ for(let i=0;i<ag;i++)s+=bot(24+(i%per)*34,yA+14+Math.floor(i/per)*40);
+ if(!ag)s+=`<text x="10" y="${yA+16}" fill="var(--soft)" font-size="14">Nessun agente collegato</text>`;
+ svg.innerHTML=s;
+}
+
+function paint(rows){
+ const r=rows.at(-1),m=M[S.m];
+ drawChart(rows);
+ $('headline').textContent=`Al picco Vitralia fa ${chf(r.sites)} siti l'anno e lascia ${short(r.net/2)} netti a testa a Rob e Dj`;
+ const share=r.rev/({vs:15.6e6,ro:86.4e6,eu:7.6e9}[S.m])*100;
+ const K=[['Siti all\'anno',chf(r.sites),`circa ${chf(r.sites/12)} al mese`],['Fatturato',short(r.rev),`${chf(r.clients)} clienti in manutenzione`],['Margine prima delle tasse',short(r.profit),r.rev?Math.round(r.profit/r.rev*100)+'% del fatturato':'–'],['Netto per Rob e Dj',short(r.net/2),'a testa, dopo le tasse',1],['Fetta di mercato',share.toLocaleString('de-CH',{maximumFractionDigits:share<0.1?3:1})+'%',`della torta ${m.n}`]];
+ $('kpis').innerHTML=K.map(k=>`<div class="kpi${k[3]?' hi':''}"><div class="big">${k[1]}</div><span>${k[0]}</span><span>${k[2]}</span></div>`).join('');
+ const why={mercato:`Il limite è il mercato ${m.n}: per crescere ancora serve un mercato più grande.`,produzione:`Il limite è la produzione: servono più persone o più agenti Grok.`,vendite:`Il limite sono le vendite: servono più contatti al giorno (o più agenti Grok che li cercano).`};
+ $('limit').textContent=why[r.lim]+` Capacità di produzione: ${chf(Math.min(r.prod,99999))} siti, vendite possibili: ${chf(r.sales)} siti.`;
+ const F=[['Contatti all\'anno',(S.ct+r.ag*60)*220,'',''],['Siti venduti',r.sites,'in',''],['Fatturato',r.rev,'in',' CHF'],['Spese',r.costs,'out',' CHF'],['Tasse (circa 30%)',Math.max(0,r.profit*0.3),'out',' CHF'],['Netto a Rob e Dj',r.net,'net',' CHF']];
+ const fmax=Math.max(1,r.rev);
+ $('flow').innerHTML=F.map((f,i)=>{const w=i===0?100:i===1?Math.min(100,r.sites/Math.max(1,m.cap)*100):Math.max(0,f[1]/fmax*100);return `<div class="fr ${f[2]}"><em>${f[0]}</em><div class="bar"><i style="width:${w}%"></i></div><b>${i<2?chf(f[1]):short(f[1])}</b></div>`;}).join('');
+ drawTeam(r);
+ const T=[['Siti venduti',r.sites,0],['Clienti in manutenzione',r.clients,0],['Incasso dai siti',r.proj,0],['Incasso dalla manutenzione',r.maint,0],['Fatturato',r.rev,'tot'],['Costo di produzione dei siti',-r.siteCost,0],['Stipendi dei dipendenti',-r.staff,0],['Agenti Grok',-r.agents,0],['Altre spese',-r.other,0],['Margine prima delle tasse',r.profit,'tot'],['Imposta della società (17%)',-r.corpTax,0],['Netto in tasca a Rob e Dj (dopo il 30%)',r.net,'tot'],['Lordo per socio',r.profit/2,0],['Netto per socio',r.net/2,'net']];
+ $('tab').innerHTML='<thead><tr><th>CHF all\'anno, anno al picco</th><th>Valore</th></tr></thead><tbody>'+T.map(t=>`<tr class="${t[2]||''}"><td>${t[0]}</td><td>${chf(t[1])}</td></tr>`).join('')+'</tbody>';
+}
+
+function update(){
+ for(const [id,o,suf] of [['emp','oEmp',''],['ag','oAg',''],['ct','oCt',''],['mk','oMk','%']]){$(id).value=S[id];$(o).textContent=S[id]+suf;}
+ document.querySelectorAll('#mkt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.m));
+ document.querySelectorAll('#pre button').forEach(b=>{const p=PRE[b.dataset.p];b.setAttribute('aria-pressed',p.m===S.m&&p.emp===S.emp&&p.ag===S.ag&&p.ct===S.ct&&p.mk===S.mk);});
+ tweenTo(RAMP.map(f=>calc(S,f)));
+}
+for(const id of ['emp','ag','ct','mk'])$(id).addEventListener('input',e=>{S[id]=+e.target.value;update();});
+$('mkt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.m=b.dataset.m;update();}});
+$('pre').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S={...PRE[b.dataset.p]};update();}});
+const ro=new ResizeObserver(()=>{if(shown)paint(shown);});ro.observe($('chart'));ro.observe($('team'));
+window.claude?.hot?.snapshot?.(()=>S);
+const start=d=>{if(d&&d.m&&M[d.m])S={...S,...d};update();};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
