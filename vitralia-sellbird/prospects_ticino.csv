@@ -1,0 +1,24 @@
+priority,company,segment,email,phone,website,address,google_rating,google_reviews,signal
+A,Locanda Gandriese,ristorante Lugano,,+41919714181,https://www.locandagandriese.com/,"Piazza Nisciör 3, 6978 Lugano, Switzerland",4.6,726,Il sito mostra solo 'Stiamo lavorando sul nostro sito': nessun menu né prenotazione online
+A,La Tinèra,ristorante Lugano,,+41919235219,,"Via dei Gorini 2, 6900 Lugano, Switzerland",4.4,1057,"Nessun sito web su Google Maps, nonostante 1'057 recensioni"
+A,Ristorante Grotto del Pep,ristorante Lugano,,+41919944336,,"Via Arbostora 18, 6913 Lugano, Switzerland",4.6,1250,"Nessun sito web su Google Maps, nonostante 1'250 recensioni"
+A,Bottegone,ristorante Lugano,,+41919227689,,"Via Massimiliano Magatti 3, 6900 Lugano, Switzerland",4.4,741,Nessun sito web su Google Maps (741 recensioni)
+A,Il Birrificio di Bioggio,birrificio Ticino,,+41916002333,https://www.facebook.com/BirrificiodiBioggio/,"Via Cademario 2, 6934 Bioggio, Switzerland",4.1,1399,Come sito ha solo una pagina Facebook (1'399 recensioni)
+A,Ristorante dal Gallo,ristorante Lugano,,+41912295376,https://fb.me/ristorantedalgallo,"Via Trevano 19, 6900 Lugano, Switzerland",4.6,238,Come sito ha solo una pagina Facebook
+A,Studio Immobiliare Ticino,immobiliare Lugano,,+41919229333,,"Via Pasquale Lucchini 2, 6900 Lugano, Switzerland",4.4,112,Nessun sito web su Google Maps
+A,Birrificio Ticinese SA,birrificio Ticino,,+41916470079,,"Via Industria 33, 6934 Bioggio, Switzerland",4.4,21,Nessun sito web su Google Maps
+A,La Cantina Ticino,cantina Mendrisio,,+41792726086,http://instagram.com/lacantinaticino/,"Alle Cantine di Mezzo 6, 6850 Mendrisio, Switzerland",5,16,Come sito ha solo il profilo Instagram
+A,OSTERIA POZZO CON ALLOGGIO - LOCARNO,B&B Ascona,,+41917510232,https://dzmftydwz9.wordpress.com/,"Via Borghese 19, 6600 Locarno, Switzerland",4.5,286,Il sito è un blog gratuito wordpress.com (dzmftydwz9.wordpress.com)
+A,7rooms Losone,B&B Ascona,7rooms@mail.ch,+41782014020,http://7rooms.ch/,"V. Arbigo 1, 6616 Losone, Switzerland",4.1,14,"Il sito è un blog gratuito WordPress.com, con la barra 'Blog su WordPress.com' in fondo"
+A,Pensione Olanda,B&B Ascona,,+41917514727,http://www.pensione-olanda.ch/,"Via ai Monti 139, 6605 Locarno, Switzerland",4.8,169,Il titolo del sito è ancora 'Home - Meine Webseite' (quello predefinito del costruttore)
+A,Garni Florida,B&B Ascona,,+41917914923,http://garni-florida.hotels-in-ascona.com/en/,"Via Locarno 12, 6612 Ascona, Switzerland",4.5,65,Non ha un dominio proprio: la scheda sta su hotels-in-ascona.com
+B,Ristorante Commercianti,ristorante Lugano,prenotazioni@ristorantecommercianti.ch,+41919213306,https://www.ristorantecommercianti.ch/,"Piazza Alighieri Dante, 6900 Lugano, Switzerland",4.4,1730,Footer con 'Copyright 2022/23'; la home dice sia 'Dal 1955' sia 'Dal 1992'; solo italiano
+B,Casa Lugano Immobiliare SA,immobiliare Lugano,info@casalugano.ch,+41919450332,http://casalugano.ch/,"Via Cantonale 1, 6900 Lugano, Switzerland",4.2,20,Sulla home compare testo tecnico visibile ('In attesa Token0Durata0s')
+B,STORE&TAPROOM - Officina della Birra SA,birrificio Ticino,info@officinadellabirra.ch,+41916045488,https://www.officinadellabirra.ch/,"Via Cademario 2, 6934 Bioggio, Switzerland",4.8,26,Footer '© 2020' e pagina costruita a tabelle
+B,Fawino Sagl,cantina Mendrisio,,+41763695829,http://www.fawino.ch/,"Via Gian Alfonso Oldelli, Via Francesco Borromini 20, 6850 Mendrisio, Switzerland",4.6,20,Footer '© 2021'
+B,Microbirrificio La Morobbiotta Sagl,birrificio Ticino,info@lamorobbiotta.ch,+41796589098,http://www.lamorobbiotta.ch/,"Via al Mulino 6, 6943 Vezia, Switzerland",5,10,Sito Wix con footer '©2022'
+B,Laboratorio Birrario Ticinese,birrificio Ticino,info@laboratoriobirrario.ch,+41766074188,http://www.laboratoriobirrario.ch/,"Via Sottobisio 3a, 6828 Balerna, Switzerland",5,99,"Sito fatto con un costruttore generico, foto di copertina presa da Unsplash"
+B,Restaurant La Cucina di Alice,ristorante Lugano,info@lacucinadialice.ch,+41919220103,http://www.lacucinadialice.ch/,"Riva Vincenzo Vela 4, 6900 Lugano, Switzerland",4.2,1331,Sito Joomla con il menu solo in inglese per un ristorante a Lugano
+B,Pardo Bar,hotel Locarno,info@pardobar.com,+41917522123,http://www.pardobar.com/,"Via della Motta 3, 6600 Locarno, Switzerland",4.2,744,Sito Wix su modello standard
+B,Villa Belforte,B&B Ascona,info@villabelforte.ch,+41782534346,https://www.villabelforte.ch/,"Via S. Gottardo 46, 6648 Minusio, Switzerland",3.9,61,Sito Wix su modello standard
+B,Birrificio Selvatici,birrificio Ticino,info@selvatici.ch,+41766939863,https://www.selvatici.ch/,"Via Ganna 9, 6713 Malvaglia, Switzerland",4.6,13,Sito Wix

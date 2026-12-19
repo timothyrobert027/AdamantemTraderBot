@@ -1,0 +1,51 @@
+# Sellbird config for Vitralia Web Studio. Copy next to sellbird.yaml in your Sellbird clone.
+# Fill the TODO fields before running `sellbird run`.
+persona:
+  name: "TODO: il tuo nome"
+  company: "Vitralia Web Studio"
+  role: "Fondatore"
+  email: "TODO: indirizzo di invio (meglio un dominio separato, es. vitralia-studio.ch)"
+  tone: "cordiale, diretto, da artigiano del web; mai da venditore"
+
+product:
+  name: "Siti web su misura Vitralia"
+  description: "Siti web su misura in Svizzera, girati come un film: 3D, motion e interattività per ristoranti, hotel, cantine, birrifici, immobiliari e marchi locali. Multilingue IT/FR/DE."
+  pricing: "Start CHF 890 (1 lingua, CHF 90 per lingua extra), Business CHF 1'290, Premium da CHF 2'490 (lingue illimitate), manutenzione da CHF 29/mese"
+  key_benefits:
+    - "Un sito che si ricorda: scroll cinematografico, 3D e interattività invece del solito template"
+    - "Multilingue IT/FR/DE per turisti e clienti di tutta la Svizzera"
+    - "Prezzo fisso e chiaro, a partire da CHF 890"
+  objection_responses:
+    "too expensive": "Capisco. Il pacchetto Start parte da CHF 890 a prezzo fisso: niente sorprese."
+    "already have a solution": "Ha senso. Se un giorno vuole un sito che si distingue, le mostro come lo faremmo per voi."
+    "not interested": "Nessun problema, grazie della risposta. Non la ricontatto."
+  offer:
+    primary: "Sito su misura da CHF 890"
+    entry: "Un'anteprima gratuita della homepage, girata per voi"
+    goal: "get_reply"
+    booking_method: "ask_preference"
+    meeting_duration: "15 minuti"
+
+icp:
+  industries: ["Ristoranti e grotti", "Hotel e B&B", "Cantine", "Birrifici artigianali", "Agenzie immobiliari"]
+  company_size: "1-50 dipendenti"
+  titles: ["Titolare", "Proprietario", "Gerente", "Direttore", "Fondatore"]
+  geography: ["Ticino, Svizzera", "Svizzera"]
+
+channels:
+  email:
+    provider: "gmail"
+    max_daily_sends: 20
+    require_approval: true   # niente parte senza il tuo OK
+    send_to_risky: false
+
+usage:
+  quiet_hours:
+    start: "21:00"
+    end: "07:30"
+    timezone: "Europe/Zurich"
+
+compliance:
+  postal_address: "TODO: indirizzo postale di Vitralia"
+  opt_out_line: "Non le interessa? Me lo scriva e non la ricontatto."
+  do_not_contact: []
