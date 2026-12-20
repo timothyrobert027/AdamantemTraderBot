@@ -1,0 +1,6 @@
+# Dati di aziende reali e bozze di email: restano sul computer, non su GitHub
+brain/leads.csv
+brain/bozze/*.md
+brain/approvals.md
+brain/log.md
+brain/reports/*.md
