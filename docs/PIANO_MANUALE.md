@@ -18,6 +18,41 @@ test; lo scalping non ha superato i test e si fa **solo in demo**.
 
 **1R** = distanza tra ingresso e stop. **ATR** = ATR(14) del timeframe indicato.
 
+## 0. Modalità aggressiva: classi e lotti
+Obiettivo: 3-4 operazioni alla settimana, con più lotti sui setup migliori. La classe si decide
+**prima** dell'ordine e non si cambia.
+
+| Classe | Setup | Rischio | Vinte 2025-26 | Media 2025-26 | Media 2021-25 | Frequenza 2025-26 |
+|---|---|---|---|---|---|---|
+| **A** | order block H1 o H4 | **2%** | 48% (27 op.) | +0,65R | +0,23R (38 op.) | 1 ogni 2 settimane |
+| **B** | FVG H1 o H4 | **1%** | 36% (28 op.) | −0,01R | +0,40R (20 op.) | 1 ogni 2 settimane |
+| **C** | zona M15 | **0,5%** | 33% (135 op.) | −0,05R | +0,21R (93 op.) | 2-3 a settimana |
+
+- Totale nell'ultimo anno: circa **3,5 a settimana**. Nel 2021-25 era meno di 1.
+- Il 3-4 è una **media, non una quota**: se non c'è un setup, non si entra.
+- La classe C segue le stesse regole di A e B: obiettivo tra 2R e 3R, spazio 2R, spread
+  entro il 10% dello stop. Non è lo scalping a 1,5R della tabella sopra, che resta solo demo.
+- Se il conto non permette lo 0,5% con 0,01 lotti, la classe C si fa **in demo**. Con uno stop
+  tipico di 11 $ servono circa 2.200 $.
+- Una C può restare aperta insieme a una A o a una B. Rischio totale aperto: massimo 2,5%.
+- Dopo una perdita i lotti non aumentano mai. Dopo 4 perdite di fila, dimezza il rischio finché
+  non torna una vincita.
+
+**Simulazione 2025-26, spread 0,25 $** (conto grande, senza il limite di 0,01 lotti):
+
+| Rischio A / B / C | Risultato | Calo massimo |
+|---|---|---|
+| **2% / 1% / 0,5%** | +34% | −13% |
+| 2% / 1% / niente C | +39% | −10% |
+| 2% su tutto | +14% | −33% |
+| 3% su tutto | +15% | −46% |
+
+**Limiti di questa prova:** le classi sono state scelte guardando questi stessi dati, dopo aver
+confrontato 14 varianti. I risultati sono quindi ottimistici e non una conferma. Le operazioni di
+classe A sono poche. Con spread 0,45 $ il 2021-25 va circa in pari e la classe C perde in
+entrambi i periodi. Le percentuali di vincita sono storiche, non la probabilità della prossima
+operazione. Dati HistData fino al 13/11/2026.
+
 ## 1. Grafico
 - H4, H1, M15 e M5 di XAUUSD. Media esponenziale (EMA) 200 su H1. ATR 14 su tutti.
 - Conta solo le candele **chiuse**.
@@ -76,8 +111,9 @@ Vale se 1 lotto = 100 once: controllalo nei dettagli del simbolo su MT5.
 | 1.000 $ | 10 $ | 10 $ | 20 $ |
 | 5.000 $ | 50 $ | 50 $ | 100 $ |
 
-- Obiettivo 1% per operazione, **mai oltre il 2%**. Se 0,01 lotti supera il 2%, si salta.
-- Una sola posizione alla volta. Mai mediare o raddoppiare dopo una perdita.
+- Rischio secondo la classe (sezione 0), **mai oltre il 2%**. Se 0,01 lotti supera il rischio
+  della classe, si salta o si fa in demo.
+- Una posizione alla volta, più al massimo una C. Mai mediare o raddoppiare dopo una perdita.
 - **2 perdite di fila** o **−3% nel giorno**: stop fino a domani.
 - **−6% nella settimana**: stop fino a lunedì.
 - **−15% dal massimo del conto**: stop e revisione completa.
@@ -91,12 +127,12 @@ Un solo NO e non si entra.
 - [ ] Ordine limit a metà del FVG, non a mercato
 - [ ] Spazio sufficiente fino alla zona opposta
 - [ ] Spread entro il limite
-- [ ] Perdita allo stop entro l'1-2%, con stop e obiettivo già inseriti
+- [ ] Classe A, B o C decisa e perdita allo stop entro il suo rischio, con stop e obiettivo già inseriti
 - [ ] Nessun limite di perdita raggiunto
 
 ## 9. Diario e verifica
-Per ogni operazione annota: data, day trading o scalping, zona, ingresso, stop, obiettivo, spread,
-risultato in R, regole rispettate (sì/no). Tieni i due stili separati.
+Per ogni operazione annota: data, classe A/B/C o scalping, zona, ingresso, stop, obiettivo, spread,
+risultato in R, regole rispettate (sì/no). Tieni classi e scalping separati.
 - Le regole non si cambiano prima di **30 operazioni** dello stesso stile.
 - Lo scalping resta in demo finché 30 operazioni non danno una media di almeno +0,10R. Anche
   allora è un indizio, non una prova.
