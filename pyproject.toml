@@ -25,6 +25,9 @@ mt5 = ["MetaTrader5>=5.0.45; sys_platform == 'win32'"]
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+papersquad = ["*.html"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 markers = ["mt5: requires a real Windows MT5 terminal (demo only)"]

@@ -26,6 +26,7 @@ Current stage: **0 — Architecture** (no trading code yet, no performance resul
 | [HOLDOUT](docs/HOLDOUT.md) | Validated configuration and its test |
 | [DEMO](docs/DEMO.md) | Demo forward test plan |
 | [GUIDA_VPS](docs/GUIDA_VPS.md) | Guida in italiano: VPS + MT5 demo dall'iPhone |
+| [PAPERSQUAD](docs/PAPERSQUAD.md) | Progetto separato: 12 bot votano su memecoin, solo paper trading |
 
 ## Repository layout
 ```

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="refresh" content="60">
+<title>Squadra dei 12 bot · paper trading</title>
+<style>
+:root{color-scheme:dark;--bg:#070b0a;--card:#0e1614;--line:#22332e;--fg:#edf5f1;--dim:#93a69f;--ok:#7be8ae;--no:#f0937c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding:20px 16px 48px;display:grid;gap:28px}
+main>*{min-width:0}
+h1,h2,p{margin:0}h1{font-size:18px;font-weight:600}h2{font-size:16px;font-weight:600;margin-bottom:10px}
+.warn{background:#2b2411;color:#ffdf94;padding:10px 14px;border-radius:8px}
+.big{font-size:clamp(44px,13vw,76px);line-height:1;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:14px 0 8px}
+.dim{color:var(--dim)}.ok{color:var(--ok)}.no{color:var(--no)}
+svg.curve{width:100%;height:150px;display:block;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px;border-block:1px solid var(--line);padding:16px 0}
+.stats b{display:block;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.squad{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.bot{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:start;font-size:13px}
+.bot b{font-size:15px;font-weight:600;display:block}.bot svg{width:40px}
+.bot p{overflow-wrap:anywhere}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:400;color:var(--dim)}td,th{padding:8px 12px 8px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+select{width:100%;font:inherit;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:10px}
+</style>
+</head>
+<body>
+<main>
+<p class="warn"><strong>Soldi virtuali.</strong> Prezzi veri, nessun ordine e nessun wallet.</p>
+<section>
+<h1>Squadra dei 12 bot</h1>
+<p class="big" id="eq"></p>
+<p class="dim" id="sub"></p>
+<svg class="curve" id="curve" viewBox="0 0 900 150" preserveAspectRatio="none" role="img" aria-label="Andamento del saldo virtuale"></svg>
+</section>
+<section class="stats" id="stats"></section>
+<section><h2>Il voto</h2><select id="pick" aria-label="Scegli una moneta votata"></select><p id="result" style="margin-bottom:12px"></p><div class="squad" id="squad"></div></section>
+<section><h2>Posizioni aperte</h2><div class="scroll" id="open"></div></section>
+<section><h2>Ultimi trade chiusi</h2><div class="scroll" id="closed"></div></section>
+</main>
+<script>
+const D = /*DATA*/null;
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const nf = new Intl.NumberFormat("it-IT", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const usd = v => nf.format(v) + " $", sign = v => (v > 0 ? "+" : "") + usd(v), tone = v => v > 0 ? "ok" : v < 0 ? "no" : "";
+const when = t => new Date(t * 1000).toLocaleString("it-IT", {day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"});
+const s = D.stats;
+$("eq").textContent = usd(D.equity);
+$("sub").textContent = `Partiti da ${usd(D.start)} · aggiornato ${when(D.updated)}`;
+
+const ys = D.curve.map(p => p[1]).concat(D.start), lo = Math.min(...ys), hi = Math.max(...ys), span = (hi - lo) || 1;
+const y = v => 142 - (v - lo) / span * 134, t0 = D.curve.length ? D.curve[0][0] : 0, t1 = D.curve.length ? D.curve.at(-1)[0] : 1;
+const NS = "http://www.w3.org/2000/svg";
+const line = (d, stroke, dash) => { const p = document.createElementNS(NS, "path"); p.setAttribute("d", d); p.setAttribute("fill", "none"); p.setAttribute("stroke", stroke); p.setAttribute("stroke-width", dash ? 1 : 2.5); p.setAttribute("vector-effect", "non-scaling-stroke"); if (dash) p.setAttribute("stroke-dasharray", "4 5"); $("curve").append(p); };
+line(`M0 ${y(D.start)}H900`, "#93a69f", true);
+if (D.curve.length > 1) line("M" + D.curve.map(p => `${(p[0] - t0) / ((t1 - t0) || 1) * 900} ${y(p[1])}`).join("L"), D.equity >= D.start ? "#7be8ae" : "#f0937c");
+
+for (const [label, value, cls] of [
+  ["Verdetto", s.verdict, s.verdict === "SUPERATO" ? "ok" : s.verdict === "FALLITO" ? "no" : ""],
+  ["Trade chiusi", `${s.trades} / ${D.need}`],
+  ["Vinti", s.trades ? Math.round(s.won / s.trades * 100) + "%" : "–"],
+  ["Profit factor", s.profit_factor == null ? "–" : nf.format(s.profit_factor)],
+  ["Perdita massima", nf.format(s.max_drawdown * 100) + "%"],
+  ["Monete scartate", `${D.rejected} / ${D.seen}`]]) {
+  const d = el("div", "dim", label); d.append(el("b", cls || "fg", value)); d.lastChild.style.color = cls ? "" : "var(--fg)"; $("stats").append(d);
+}
+
+function robot(state) {
+  const c = state == null ? "#6d807a" : state ? "#7be8ae" : "#f0937c", v = document.createElementNS(NS, "svg");
+  v.setAttribute("viewBox", "0 0 12 11"); v.setAttribute("shape-rendering", "crispEdges"); v.setAttribute("aria-hidden", "true");
+  const r = (x, y, w, h, f) => { const e = document.createElementNS(NS, "rect"); for (const [k, n] of Object.entries({x, y, width: w, height: h, fill: f})) e.setAttribute(k, n); v.append(e); };
+  r(5, 0, 2, 1, c); r(5.5, 1, 1, 1, c); r(1, 2, 10, 7, c); r(0, 4, 12, 3, c); r(2, 3, 8, 5, "#0a1210");
+  if (state === false) { r(3, 5, 2, 1, c); r(7, 5, 2, 1, c); } else { r(3, 4, 1.5, 2, c); r(7.5, 4, 1.5, 2, c); }
+  r(3, 10, 6, 1, c); return v;
+}
+function show(v) {
+  $("squad").replaceChildren(...D.squad.map(a => {
+    const x = v && v.votes[a.id], b = el("div", "bot"), t = el("div");
+    b.append(robot(x ? x[0] : null), t); t.append(el("b", "", a.name));
+    if (x) t.append(el("span", x[0] ? "ok" : "no", x[0] ? "Sì" : "No"));
+    t.append(el("p", "dim", x ? x[1] : a.job)); return b;
+  }));
+  $("result").textContent = v ? `${v.yes} sì su 12 (ne servono 10): ${v.buy ? "comprata" : v.yes >= 10 ? "bloccata dal Risk Gate" : "scartata"}` : "Nessuna moneta ha ancora superato il primo filtro.";
+}
+D.votes.forEach((v, i) => { const o = el("option", "", `${v.symbol} · ${v.yes}/12 · ${when(v.t)}`); o.value = i; $("pick").append(o); });
+$("pick").hidden = !D.votes.length; $("pick").onchange = e => show(D.votes[e.target.value]); show(D.votes[0]);
+
+function table(id, heads, rows, empty) {
+  if (!rows.length) return $(id).append(el("p", "dim", empty));
+  const t = el("table"), h = el("tr"); heads.forEach(x => h.append(el("th", "", x))); t.append(h);
+  rows.forEach(r => { const tr = el("tr"); r.forEach(c => tr.append(Array.isArray(c) ? el("td", c[1], c[0]) : el("td", "", c))); t.append(tr); }); $(id).append(t);
+}
+table("open", ["Moneta", "Guadagno", "Investiti", "Voti", "Aperta"], D.open.map(p => [p.symbol, [sign(p.pnl), tone(p.pnl)], usd(p.cost), p.yes + "/12", when(p.opened)]), "Nessuna posizione aperta.");
+table("closed", ["Moneta", "Guadagno", "Uscita", "Voti", "Chiusa"], D.closed.map(t => [t.symbol, [`${sign(t.pnl)} (${Math.round(t.ret * 100)}%)`, tone(t.pnl)], t.reason, t.yes + "/12", when(t.closed)]), "Nessun trade chiuso.");
+</script>
+</body>
+</html>
