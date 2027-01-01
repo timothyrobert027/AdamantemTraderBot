@@ -31,3 +31,8 @@ logs/
 
 # Demo runtime state and broker exports (never commit account data by accident)
 state/
+
+# papersquad-live build output
+node_modules/
+.netlify/
+papersquad-live/public/

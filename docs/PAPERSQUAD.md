@@ -68,3 +68,22 @@ Le regole stanno in `src/papersquad/rules.py` e nei bot. Cambiarne una significa
 
 Anche un esito positivo resta una simulazione: transazioni fallite, bot che comprano prima di te e
 token che non si riescono a vendere possono peggiorare i risultati reali.
+
+## Versione sempre accesa (Netlify)
+
+`papersquad-live/` contiene le stesse regole in JavaScript, perché Netlify non esegue Python.
+`tests/unit/test_papersquad_live.py` controlla che le due versioni decidano in modo identico:
+chi cambia una regola deve cambiarla in entrambe.
+
+- `tick` gira ogni 5 minuti, legge una delle tre liste di monete e ne esamina a fondo al massimo 3.
+- Le uscite si controllano quindi ogni 5 minuti, non ogni 2.
+- Saldo e voti sono salvati in Netlify Blobs (`squad-v1-live`). La pagina li rilegge ogni minuto.
+- Dopo il verdetto, a posizioni chiuse, i giri non fanno più nulla.
+- Per spegnere tutto: nel progetto Netlify, disattiva o elimina il sito.
+
+Pubblicazione, dalla cartella `papersquad-live` (ogni pubblicazione costa 15 crediti):
+
+```
+npm install && npm run build
+netlify deploy --prod --no-build --dir public --functions netlify/functions
+```

@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="refresh" content="60">
 <title>Squadra dei 12 bot · paper trading</title>
 <style>
 :root{color-scheme:dark;--bg:#070b0a;--card:#0e1614;--line:#22332e;--fg:#edf5f1;--dim:#93a69f;--ok:#7be8ae;--no:#f0937c}
@@ -30,6 +29,7 @@ select{width:100%;font:inherit;background:var(--card);color:var(--fg);border:1px
 <body>
 <main>
 <p class="warn"><strong>Soldi virtuali.</strong> Prezzi veri, nessun ordine e nessun wallet.</p>
+<p class="warn" id="stale" role="status" hidden></p>
 <section>
 <h1>Squadra dei 12 bot</h1>
 <p class="big" id="eq"></p>
@@ -42,15 +42,21 @@ select{width:100%;font:inherit;background:var(--card);color:var(--fg);border:1px
 <section><h2>Ultimi trade chiusi</h2><div class="scroll" id="closed"></div></section>
 </main>
 <script>
-const D = /*DATA*/null;
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const nf = new Intl.NumberFormat("it-IT", {minimumFractionDigits: 2, maximumFractionDigits: 2});
 const usd = v => nf.format(v) + " $", sign = v => (v > 0 ? "+" : "") + usd(v), tone = v => v > 0 ? "ok" : v < 0 ? "no" : "";
 const when = t => new Date(t * 1000).toLocaleString("it-IT", {day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"});
+let picked = "";
+
+function draw(D) {
 const s = D.stats;
+for (const id of ["curve", "stats", "pick", "open", "closed"]) $(id).replaceChildren();
 $("eq").textContent = usd(D.equity);
 $("sub").textContent = `Partiti da ${usd(D.start)} · aggiornato ${when(D.updated)}`;
+const late = Math.round((Date.now() / 1000 - D.updated) / 60);
+$("stale").hidden = late < 15 || s.verdict !== "IN CORSO";
+$("stale").textContent = `Dati fermi da ${late} minuti: i bot non stanno aggiornando.`;
 
 const ys = D.curve.map(p => p[1]).concat(D.start), lo = Math.min(...ys), hi = Math.max(...ys), span = (hi - lo) || 1;
 const y = v => 142 - (v - lo) / span * 134, t0 = D.curve.length ? D.curve[0][0] : 0, t1 = D.curve.length ? D.curve.at(-1)[0] : 1;
@@ -86,8 +92,11 @@ function show(v) {
   }));
   $("result").textContent = v ? `${v.yes} sì su 12 (ne servono 10): ${v.buy ? "comprata" : v.yes >= 10 ? "bloccata dal Risk Gate" : "scartata"}` : "Nessuna moneta ha ancora superato il primo filtro.";
 }
-D.votes.forEach((v, i) => { const o = el("option", "", `${v.symbol} · ${v.yes}/12 · ${when(v.t)}`); o.value = i; $("pick").append(o); });
-$("pick").hidden = !D.votes.length; $("pick").onchange = e => show(D.votes[e.target.value]); show(D.votes[0]);
+D.votes.forEach((v, i) => { const o = el("option", "", `${v.symbol} · ${v.yes}/12 · ${when(v.t)}`); o.value = `${v.mint}:${v.t}`; $("pick").append(o); });
+const chosen = () => D.votes.find(v => `${v.mint}:${v.t}` === picked) || D.votes[0];
+$("pick").hidden = !D.votes.length; $("pick").onchange = e => { picked = e.target.value; show(chosen()); };
+if (chosen()) $("pick").value = `${chosen().mint}:${chosen().t}`;
+show(chosen());
 
 function table(id, heads, rows, empty) {
   if (!rows.length) return $(id).append(el("p", "dim", empty));
@@ -96,6 +105,24 @@ function table(id, heads, rows, empty) {
 }
 table("open", ["Moneta", "Guadagno", "Investiti", "Voti", "Aperta"], D.open.map(p => [p.symbol, [sign(p.pnl), tone(p.pnl)], usd(p.cost), p.yes + "/12", when(p.opened)]), "Nessuna posizione aperta.");
 table("closed", ["Moneta", "Guadagno", "Uscita", "Voti", "Chiusa"], D.closed.map(t => [t.symbol, [`${sign(t.pnl)} (${Math.round(t.ret * 100)}%)`, tone(t.pnl)], t.reason, t.yes + "/12", when(t.closed)]), "Nessun trade chiuso.");
+}
+
+const embedded = /*DATA*/null;
+async function refresh() {
+  try {
+    const r = await fetch("/data");
+    if (!r.ok) throw new Error(r.status);
+    draw(await r.json());
+  } catch {
+    $("stale").hidden = false; $("stale").textContent = "Collegamento non riuscito. Riprovo tra un minuto.";
+  }
+}
+if (embedded) { draw(embedded); setTimeout(() => location.reload(), 60000); }
+else {
+  refresh();
+  setInterval(() => { if (!document.hidden) refresh(); }, 60000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+}
 </script>
 </body>
 </html>
